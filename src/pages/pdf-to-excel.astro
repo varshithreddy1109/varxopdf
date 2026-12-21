@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToExcelWorkspace } from '@/components/conversions/PdfToExcelWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-excel')!;
+const relatedTools = getAvailableTools().filter((t) => ['excel-to-pdf', 'csv-to-pdf', 'pdf-to-text', 'pdf-to-word'].includes(t.id));
+const steps = [
+  { title: 'Upload a PDF', detail: 'Select a report, invoice, or statement containing selectable text.' },
+  { title: 'Pick worksheet layout', detail: 'Choose one worksheet per page or stack all rows into a single combined sheet.' },
+  { title: 'Download XLSX', detail: 'Preview sample extracted rows and save a real Excel (.xlsx) workbook locally.' },
+];
+const faq = [
+  { question: 'Does it create a real .xlsx Excel workbook?', answer: 'Yes. Varxo PDF builds a valid OOXML .xlsx spreadsheet using write-excel-file with automatic numeric and boolean cell typing.' },
+  { question: 'How are table columns detected?', answer: 'Horizontal gaps between PDF text runs determine column splits on each line. Complex nested tables, rotated cells, or scanned PDFs may need manual cleanup or OCR.' },
+  { question: 'Are my financial or invoice PDFs uploaded?', answer: 'No. Extraction and workbook creation run completely locally in your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to Excel (.xlsx) Converter Free — Extract Tables Locally" seoDescription="Extract rows and columns from PDF documents into real XLSX Excel workbooks directly in your browser. Supports multi-sheet output and zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToExcelWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

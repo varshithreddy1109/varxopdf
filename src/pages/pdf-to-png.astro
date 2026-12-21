@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToPngWorkspace } from '@/components/conversions/PdfToPngWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-png')!;
+const relatedTools = getAvailableTools().filter((t) => ['pdf-to-jpg', 'images-to-pdf', 'svg-to-pdf', 'split-pdf'].includes(t.id));
+const steps = [
+  { title: 'Upload a PDF', detail: 'Drop a PDF locally to inspect its page count and choose target pages.' },
+  { title: 'Set PNG resolution', detail: 'Pick 1×, 1.5×, 2×, or 3× scale and convert all pages or a custom range.' },
+  { title: 'Save PNGs or ZIP', detail: 'Preview lossless output images and download individually or all at once in a ZIP.' },
+];
+const faq = [
+  { question: 'When should I choose PNG instead of JPG?', answer: 'PNG uses lossless compression, keeping diagrams, text, UI screenshots, and sharp edges crisp without JPEG compression artifacts.' },
+  { question: 'Can I convert only specific pages?', answer: 'Yes. Switch to Custom range and enter values like “1-3, 5” before rendering.' },
+  { question: 'Are pages uploaded during conversion?', answer: 'No. Rendering and ZIP packaging run strictly inside your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to PNG Online Free — Lossless Image Export or ZIP" seoDescription="Convert PDF pages to lossless PNG images in your browser using PDF.js. Choose 1×–3× resolution, download individual PNGs, or save all pages as a ZIP." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToPngWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

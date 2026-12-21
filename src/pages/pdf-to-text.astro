@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToTextWorkspace } from '@/components/conversions/PdfToTextWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-text')!;
+const relatedTools = getAvailableTools().filter((t) => ['text-to-pdf', 'pdf-to-word', 'pdf-to-html', 'pdf-to-excel'].includes(t.id));
+const steps = [
+  { title: 'Drop a PDF', detail: 'PDF.js immediately extracts selectable text line by line in your browser.' },
+  { title: 'Review & format', detail: 'Toggle page markers for multi-page documents and inspect word/character counts.' },
+  { title: 'Copy or download TXT', detail: 'Copy text directly to clipboard or save as a clean UTF-8 .txt file.' },
+];
+const faq = [
+  { question: 'Can this extract text from scanned image PDFs?', answer: 'No. Only selectable embedded PDF text can be extracted without OCR. Scanned documents show a clear notice explaining OCR is planned for a future phase.' },
+  { question: 'Are extracted characters UTF-8 encoded?', answer: 'Yes. Downloaded .txt files use UTF-8 encoding to preserve international characters and punctuation.' },
+  { question: 'Are files sent to a server?', answer: 'Never. Extraction happens locally via the bundled same-origin PDF.js worker.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to Text (.txt) Converter Free — Extract Selectable Text" seoDescription="Extract plain UTF-8 text from PDF files directly in your browser with PDF.js. Toggle page markers, copy to clipboard, or download .txt with zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToTextWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

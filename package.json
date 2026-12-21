@@ -1,9 +1,9 @@
 {
   "name": "varxo-pdf",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.4.0",
   "private": true,
-  "description": "Varxo PDF — Free, privacy-first, browser-based PDF toolkit by Varxo Solutions. Phase 1 product foundation.",
+  "description": "Varxo PDF — Free, privacy-first, browser-based PDF toolkit and conversion suite by Varxo Solutions.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
@@ -21,13 +21,18 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.5.2",
+    "docx": "^9.18.0",
     "fflate": "^0.8.4",
     "lucide-react": "^1.94.0",
+    "mammoth": "^1.13.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
+    "pptxgenjs": "^4.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.31",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "write-excel-file": "^4.1.21"
   }
 }

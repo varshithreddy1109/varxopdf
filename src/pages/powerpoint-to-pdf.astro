@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PowerPointToPdfWorkspace } from '@/components/conversions/PowerPointToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'powerpoint-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['pdf-to-pptx', 'word-to-pdf', 'merge-pdf', 'pdf-to-png'].includes(t.id));
+const steps = [
+  { title: 'Drop a .pptx presentation', detail: 'Parses slide XML order, dimensions, titles, text, and embedded JPG/PNG images locally.' },
+  { title: 'Review slide summary', detail: 'Verify every detected slide title, text block, and embedded image count.' },
+  { title: 'Download PDF', detail: 'Export a real multi-page PDF matching your deck’s slide dimensions.' },
+];
+const faq = [
+  { question: 'Does it keep exact slide themes and animations?', answer: 'No. In browser-only conversion without LibreOffice on a server, Varxo PDF extracts slide order, titles, text paragraphs, and embedded JPG/PNG media into a clean readable PDF. Complex themes, charts, and SmartArt are simplified.' },
+  { question: 'Are legacy .ppt files supported?', answer: 'No. Save older .ppt presentations as .pptx first.' },
+  { question: 'Are slides uploaded anywhere?', answer: 'No. ZIP unpacking, XML parsing, and PDF generation run strictly inside your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PowerPoint to PDF (.pptx) Converter Free — Local Slides Export" seoDescription="Convert PowerPoint (.pptx) presentations to multi-page PDFs locally in your browser. Extracts slide order, titles, text, and embedded JPG/PNG images." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PowerPointToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

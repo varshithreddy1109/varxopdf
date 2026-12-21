@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { WordToPdfWorkspace } from '@/components/conversions/WordToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'word-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['pdf-to-word', 'excel-to-pdf', 'text-to-pdf', 'html-to-pdf'].includes(t.id));
+const steps = [
+  { title: 'Select a .docx file', detail: 'Drop a modern Word (.docx) document to parse locally with mammoth.' },
+  { title: 'Review print layout', detail: 'Inspect headings, tables, lists, and embedded images and pick paper size & margins.' },
+  { title: 'Save as PDF', detail: 'Use your browser’s print dialog (“Save as PDF”) for crisp selectable-text output.' },
+];
+const faq = [
+  { question: 'Does Word to PDF preserve headings, tables, and images?', answer: 'Yes. mammoth extracts headings, bold/italic formatting, lists, tables, and embedded images into semantic HTML printed directly to vector PDF by your browser.' },
+  { question: 'Are legacy .doc binary files supported?', answer: 'No. Only modern OOXML .docx files are supported locally. Resave older .doc files as .docx first.' },
+  { question: 'Do my Word documents get uploaded?', answer: 'Never. Parsing, sanitization, preview, and printing happen strictly on your device.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="Word to PDF (.docx) Converter Free — Private Local Export" seoDescription="Convert Word (.docx) documents with headings, tables, and images to selectable-text PDFs locally in your browser. Zero uploads, clean print preview." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <WordToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

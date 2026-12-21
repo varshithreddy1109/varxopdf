@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { TextToPdfWorkspace } from '@/components/conversions/TextToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'text-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['pdf-to-text', 'html-to-pdf', 'csv-to-pdf', 'word-to-pdf'].includes(t.id));
+const steps = [
+  { title: 'Paste or upload text', detail: 'Enter plain text directly or upload a local .txt or .md file.' },
+  { title: 'Set typography & layout', detail: 'Choose Helvetica, Times, or Courier, font size, margins, paper size, and orientation.' },
+  { title: 'Generate PDF', detail: 'Download a real multi-page vector PDF with automatic word wrapping.' },
+];
+const faq = [
+  { question: 'Is the generated PDF searchable and selectable?', answer: 'Yes. Text is rendered using standard embedded PDF fonts via pdf-lib.' },
+  { question: 'What characters are supported?', answer: 'Standard ASCII and Latin-1 characters are supported, with smart normalization for curly quotes, em-dashes, ellipses, and bullets.' },
+  { question: 'Is my text uploaded?', answer: 'No. Everything executes locally in your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="Text to PDF (.txt) Converter Free — Clean Vector Output" seoDescription="Convert plain text or Markdown (.txt/.md) files into selectable-text PDF documents locally in your browser. Customize font, size, margins, and paper." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <TextToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

@@ -1,0 +1,22 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToWordWorkspace } from '@/components/conversions/PdfToWordWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-word')!;
+const relatedTools = getAvailableTools().filter((t) => ['word-to-pdf', 'pdf-to-text', 'pdf-to-html', 'pdf-to-excel'].includes(t.id));
+const steps = [
+  { title: 'Select a PDF', detail: 'Drop a PDF file from your device to inspect page count locally.' },
+  { title: 'Configure fallback', detail: 'Choose whether to embed scanned image-only pages as images inside DOCX.' },
+  { title: 'Convert & download', detail: 'Generate a real editable .docx file locally and save it to your device.' },
+];
+const faq = [
+  { question: 'Does this generate a real Word (.docx) file?', answer: 'Yes. It produces a standards-compliant OOXML .docx archive using the docx library with real headings, paragraphs, and detected tables.' },
+  { question: 'Will complex PDF layouts match pixel-for-pixel?', answer: 'No. Browser-side extraction reconstructs text, headings, and basic table rows cleanly, while multi-column magazine layouts, overlapping vectors, and custom fonts may require adjustments in Word.' },
+  { question: 'What happens with scanned PDFs?', answer: 'Pages with zero selectable text can be embedded as rendered images inside the DOCX when the fallback option is checked.' },
+  { question: 'Are files uploaded to convert them?', answer: 'No. All extraction and DOCX packaging happen locally inside your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to Word (.docx) Converter Free — Local & Private" seoDescription="Convert PDF files into real editable DOCX documents locally in your browser. Reconstructs headings, paragraphs, and tables with zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToWordWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

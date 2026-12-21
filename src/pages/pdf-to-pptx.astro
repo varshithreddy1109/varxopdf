@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToPptxWorkspace } from '@/components/conversions/PdfToPptxWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-pptx')!;
+const relatedTools = getAvailableTools().filter((t) => ['powerpoint-to-pdf', 'pdf-to-png', 'pdf-to-jpg', 'pdf-to-word'].includes(t.id));
+const steps = [
+  { title: 'Select a PDF', detail: 'Drop any single- or multi-page PDF document from your device.' },
+  { title: 'Choose quality & notes', detail: 'Pick 1.5× or 2× slide image resolution and optionally add extracted text to speaker notes.' },
+  { title: 'Download PPTX', detail: 'Generate a real PowerPoint (.pptx) presentation locally and open it anywhere.' },
+];
+const faq = [
+  { question: 'Are the generated PowerPoint slides editable text or images?', answer: 'Slides are primarily image-based to preserve exact PDF layout and fonts. When enabled, extracted selectable text is placed inside each slide’s speaker notes so you can copy or reference it easily.' },
+  { question: 'Does it preserve portrait vs. landscape orientation?', answer: 'Yes. The presentation slide dimensions automatically match the orientation of your PDF’s first page.' },
+  { question: 'Is my presentation uploaded anywhere?', answer: 'No. Slide rendering and PPTX packaging via pptxgenjs run strictly in your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to PowerPoint (.pptx) Free — Convert Slides Privately" seoDescription="Convert PDF pages into real PowerPoint PPTX presentations directly in your browser. Preserves page layout visually with extracted text in speaker notes." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToPptxWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

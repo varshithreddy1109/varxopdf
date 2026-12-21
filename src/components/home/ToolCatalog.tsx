@@ -74,7 +74,7 @@ export function ToolCatalog() {
             </div>
             <div className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-accent-200 bg-accent-50 px-2.5 py-1.5 text-xs font-medium text-accent-700 tabular-nums md:self-auto">
               <Clock className="h-3.5 w-3.5 text-accent-700" aria-hidden="true" />
-              <span>Phase 3: {availableCount} Live Tools</span>
+              <span>Phase 4 (v1.4): {availableCount} Live Tools</span>
             </div>
           </div>
 

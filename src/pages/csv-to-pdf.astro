@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { CsvToPdfWorkspace } from '@/components/conversions/CsvToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'csv-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['excel-to-pdf', 'pdf-to-excel', 'text-to-pdf', 'html-to-pdf'].includes(t.id));
+const steps = [
+  { title: 'Paste or upload CSV/TSV', detail: 'Supports quoted commas, escaped quotes, auto-detected comma/semicolon/tab delimiters.' },
+  { title: 'Preview & style table', detail: 'Inspect parsed rows, toggle repeating header rows, alternating shading, paper size, and font.' },
+  { title: 'Download PDF table', detail: 'Generate a real multi-page vector PDF table directly in your browser.' },
+];
+const faq = [
+  { question: 'Does it repeat headers on multi-page PDF tables?', answer: 'Yes. When “First row is header” is enabled, the navy header row repeats automatically at the top of every new page.' },
+  { question: 'Which delimiters are supported?', answer: 'Auto-detects comma (,), semicolon (;), and tab (\\t), or lets you override manually.' },
+  { question: 'Are CSV datasets sent to a server?', answer: 'No. Parsing and PDF table generation happen completely locally.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="CSV to PDF Converter Free — Formatted Multi-Page Tables" seoDescription="Convert CSV and TSV files into clean, formatted multi-page PDF tables locally in your browser. Repeating headers, auto-delimiters, and zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <CsvToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

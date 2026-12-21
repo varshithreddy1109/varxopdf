@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ExcelToPdfWorkspace } from '@/components/conversions/ExcelToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'excel-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['pdf-to-excel', 'csv-to-pdf', 'word-to-pdf', 'html-to-pdf'].includes(t.id));
+const steps = [
+  { title: 'Drop an .xlsx workbook', detail: 'read-excel-file parses every worksheet and cell value locally in your browser.' },
+  { title: 'Choose sheets & layout', detail: 'Export all worksheets or one specific sheet with Portrait or Landscape orientation.' },
+  { title: 'Save as PDF', detail: 'Preview clean formatted tables and choose “Save as PDF” in your browser print dialog.' },
+];
+const faq = [
+  { question: 'Does it support multi-sheet Excel workbooks?', answer: 'Yes. Choose between exporting every worksheet in the workbook or isolating a single sheet.' },
+  { question: 'Are charts, macros, or custom cell colors preserved?', answer: 'No. Cell values, dates, and tabular structure are extracted cleanly, while embedded Excel charts, macros, and custom styling are simplified.' },
+  { question: 'Are legacy .xls files supported?', answer: 'Only modern OOXML .xlsx files are supported locally.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="Excel to PDF (.xlsx) Converter Free — Multi-Sheet Export" seoDescription="Convert multi-sheet Excel (.xlsx) workbooks into clean printable PDF tables directly in your browser. Select sheets, landscape mode, and zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <ExcelToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

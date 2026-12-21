@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToHtmlWorkspace } from '@/components/conversions/PdfToHtmlWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'pdf-to-html')!;
+const relatedTools = getAvailableTools().filter((t) => ['html-to-pdf', 'pdf-to-text', 'pdf-to-word', 'pdf-to-excel'].includes(t.id));
+const steps = [
+  { title: 'Load a PDF', detail: 'PDF.js analyzes text coordinates, font sizes, and column gaps locally.' },
+  { title: 'Inspect Preview or Source', detail: 'Toggle clean embedded CSS, inspect inside a locked sandbox preview, or view raw HTML.' },
+  { title: 'Copy or download HTML', detail: 'Save the generated semantic .html document directly to your device.' },
+];
+const faq = [
+  { question: 'Is the generated HTML safe from XSS scripts?', answer: 'Yes. Every extracted text value is HTML-entity escaped and previewed inside a strictly locked sandboxed iframe with zero script execution.' },
+  { question: 'Does it preserve headings and tables?', answer: 'Yes. Larger font runs become semantic headings (h2/h3), multi-column lines become HTML tables, and pages are grouped inside <section> elements.' },
+  { question: 'Are files uploaded anywhere?', answer: 'No. Conversion runs 100% locally in your browser.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="PDF to HTML Converter Free — Clean Semantic Markup" seoDescription="Convert PDF documents into semantic, sanitized HTML sections, headings, paragraphs, and tables locally in your browser. Zero scripts, zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <PdfToHtmlWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

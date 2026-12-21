@@ -1,0 +1,21 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { SvgToPdfWorkspace } from '@/components/conversions/SvgToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+
+const tool = PDF_TOOLS.find((t) => t.id === 'svg-to-pdf')!;
+const relatedTools = getAvailableTools().filter((t) => ['images-to-pdf', 'pdf-to-png', 'pdf-to-jpg', 'merge-pdf'].includes(t.id));
+const steps = [
+  { title: 'Upload SVG file(s)', detail: 'Drop one or more .svg graphics; scripts and unsafe handlers are stripped automatically.' },
+  { title: 'Choose scale & sheet size', detail: 'Select 1×–3× resolution, Fit to SVG or A4/Letter/Legal paper, margins, and background.' },
+  { title: 'Download PDF', detail: 'Export all selected graphics into a clean single- or multi-page PDF locally.' },
+];
+const faq = [
+  { question: 'Are SVG gradients, filters, and masks preserved?', answer: 'Yes. Rendering each sanitized SVG through your browser’s own engine ensures gradients, masks, and filters look accurate in the exported PDF.' },
+  { question: 'Is untrusted SVG markup sanitized?', answer: 'Yes. <script>, <foreignObject>, inline event handlers, and javascript: hrefs are stripped before preview or canvas rendering.' },
+  { question: 'Can I combine multiple SVGs into one PDF?', answer: 'Yes. Select multiple .svg files to produce one PDF page per graphic.' },
+];
+---
+<ToolPageTemplate tool={tool} seoTitle="SVG to PDF Converter Free — Multi-Page Local Export" seoDescription="Convert single or multiple SVG files into crisp PDF pages directly in your browser. Sanitizes scripts, sets DPI scale and page size, zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
+  <SvgToPdfWorkspace slot="workspace" client:load />
+</ToolPageTemplate>

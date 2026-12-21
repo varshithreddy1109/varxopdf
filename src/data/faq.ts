@@ -9,7 +9,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Are the PDF tools active right now?',
     answer:
-      'Yes. Thirteen core tools are live and run directly in your browser: Merge, Split, Rotate, Organize, Images to PDF, Compress, Protect (AES-256), Unlock, Add Page Numbers, Watermark, PDF to JPG, HTML to PDF, and Add Images to PDF. Remaining registry items stay clearly labeled as Planned.',
+      'Yes. Twenty-five tools are live and run directly in your browser across Organize, Convert, Edit, Optimize, and Security—including full PDF/Office/Image/Text/CSV/SVG/HTML conversions. Remaining registry items stay clearly labeled as Planned.',
   },
   {
     question: 'How will my files stay private?',
