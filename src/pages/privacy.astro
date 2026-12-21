@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy Architecture', href: '/privacy/' },
+];
+
+const commitments = [
+  {
+    title: 'Zero file uploads',
+    detail:
+      'There is no backend server, storage bucket, or upload API in Varxo PDF. Files selected inside the local dropzone preview stay inside your browser tab.',
+  },
+  {
+    title: 'Zero analytics or ad trackers',
+    detail:
+      'This site does not load Google Analytics, Meta pixels, session recorders, fingerprinting scripts, or third-party advertising networks.',
+  },
+  {
+    title: 'No external font or CDN leakage',
+    detail:
+      'Typography uses crisp native system fonts and brand graphics are served directly from this origin, eliminating unnecessary third-party IP requests.',
+  },
+  {
+    title: 'Honest Phase 1 scope',
+    detail:
+      'Only the local file-header signature preview is active in Phase 1. Future PDF conversion, editing, compression, and OCR engines are engineered to run client-side when introduced.',
+  },
+];
+---
+
+<BaseLayout
+  title="Privacy Architecture"
+  description="Learn how Varxo PDF protects your documents with a static, zero-upload, browser-based architecture and zero tracking scripts."
+  canonicalPath="/privacy/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <Breadcrumbs items={breadcrumbs} className="mb-6" />
+
+    <header class="border-b border-slate-200 pb-6">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent-700 uppercase">
+        Privacy &amp; Security
+      </p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        Privacy Architecture
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Your files stay on your device. Varxo PDF is engineered from day one as a static, client-side web application with no server-side PDF processing, no database, and no user tracking.
+      </p>
+    </header>
+
+    <section aria-labelledby="commitments-heading" class="mt-8">
+      <h2 id="commitments-heading" class="text-lg font-bold text-navy-950">
+        Core technical guarantees
+      </h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {commitments.map((item) => (
+          <article class="rounded-lg border border-slate-200 bg-white p-5">
+            <h3 class="text-sm font-semibold text-navy-950">{item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              {item.detail}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="preview-behavior-heading" class="mt-10 border-t border-slate-200 pt-8">
+      <h2 id="preview-behavior-heading" class="text-lg font-bold text-navy-950">
+        What happens when you drop a file in Phase 1
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        The homepage dropzone preview demonstrates local file handling using the browser’s built-in <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">File.slice(0, 12).arrayBuffer()</code> API. It reads only the first 12 bytes to check for a standard <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">%PDF-</code> header and displays file name, size, and modified date.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        No network request is triggered during inspection. Refreshing or closing the tab immediately discards the in-memory reference.
+      </p>
+    </section>
+
+    <section aria-labelledby="hosting-heading" class="mt-10 border-t border-slate-200 pt-8">
+      <h2 id="hosting-heading" class="text-lg font-bold text-navy-950">
+        Hosting &amp; operator
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Varxo PDF is developed by{' '}
+        <a
+          href={SITE_CONFIG.parentCompanyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-accent-700 underline-offset-2 hover:underline"
+        >
+          {SITE_CONFIG.parentCompany}
+        </a>{' '}
+        and prepared for static hosting on Netlify at{' '}
+        <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">
+          {SITE_CONFIG.canonicalOrigin}
+        </code>
+        . Standard static web servers log basic HTTP page requests (such as IP address and requested HTML/CSS path) strictly to deliver assets—never your PDF files, which are never uploaded.
+      </p>
+      <div class="mt-6">
+        <a
+          href="/"
+          class="inline-flex h-9.5 items-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50"
+        >
+          ← Back to Varxo PDF
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

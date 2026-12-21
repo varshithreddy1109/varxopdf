@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { MergePdfWorkspace } from '@/components/tools/MergePdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'merge-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => item.id !== tool.id);
+
+const steps = [
+  {
+    title: 'Select PDF documents',
+    detail: 'Drop two or more PDF files from your device or choose them with the file picker.',
+  },
+  {
+    title: 'Set the final order',
+    detail: 'Drag rows or use the arrow controls to arrange files in the exact sequence you want.',
+  },
+  {
+    title: 'Merge and download',
+    detail: 'Click Merge to combine all pages locally in a Web Worker and save the finished PDF.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Are my PDFs uploaded when merging?',
+    answer:
+      'No. Varxo PDF combines your documents locally inside your browser using pdf-lib inside a dedicated Web Worker. Zero file data leaves your device.',
+  },
+  {
+    question: 'Can I merge PDFs with different page sizes?',
+    answer:
+      'Yes. Each page keeps its original dimensions, orientation, and vector quality when copied into the merged document.',
+  },
+  {
+    question: 'Is there a limit on how many files I can merge?',
+    answer:
+      'There is no server-side limit or subscription cap. Each file supports up to 100 MB, bounded only by your device’s available browser memory.',
+  },
+  {
+    question: 'What happens with password-protected PDFs?',
+    answer:
+      'Encrypted PDFs cannot be merged directly. Varxo PDF detects password protection immediately and shows a clear message so you can unlock the file first.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Merge PDF Online Free — Combine PDF Files Privately"
+  seoDescription="Combine multiple PDF files into one document directly in your browser. Reorder files, keep original quality, and download with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <MergePdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Preserves vector clarity</h2>
+      <p class="mt-1">
+        Pages are copied structurally with <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-navy-900">pdf-lib</code> rather than rasterized into images, so selectable text, links, and sharp typography stay intact.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Ideal for confidential packs</h2>
+      <p class="mt-1">
+        Combine invoices, contracts, application packets, and reports without sending sensitive files to third-party cloud storage or waiting on upload queues.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

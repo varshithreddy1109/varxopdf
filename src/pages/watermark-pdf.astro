@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { WatermarkPdfWorkspace } from '@/components/tools/WatermarkPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'watermark-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['add-page-numbers', 'add-image-to-pdf', 'protect-pdf', 'merge-pdf'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Select your PDF',
+    detail: 'Load a document to preview page 1 and prepare your watermark layer locally.',
+  },
+  {
+    title: 'Configure text or image',
+    detail: 'Choose text or a JPG/PNG logo, then set opacity, rotation, size/scale, position, and target range.',
+  },
+  {
+    title: 'Stamp & download',
+    detail: 'Apply the watermark across selected pages in a Web Worker without modifying original text.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I add both text and image watermarks?',
+    answer:
+      'Yes. Switch between Text watermark (custom text, font size, color) and Image watermark (JPG/PNG upload, width scale), both supporting opacity, rotation, and position controls.',
+  },
+  {
+    question: 'Does Watermark PDF support tiled repeating watermarks?',
+    answer:
+      'Yes. Choose the Tiled position option to repeat your text or logo cleanly across every selected page.',
+  },
+  {
+    question: 'Will existing text remain selectable underneath?',
+    answer:
+      'Yes. Watermarks are overlaid directly on the PDF page stream without rasterizing original text or graphics.',
+  },
+  {
+    question: 'Are watermark images or PDFs uploaded?',
+    answer:
+      'No. All embedding, positioning, and preview rendering stay strictly inside your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Watermark PDF Online Free — Add Text or Logo Stamps"
+  seoDescription="Add text or JPG/PNG image watermarks to PDF pages in your browser. Customize opacity, rotation, size, tiled layout, and target pages with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <WatermarkPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Single stamp or tiled pattern</h2>
+      <p class="mt-1">
+        Place a subtle corner stamp, diagonal center label, or full-page tiled pattern across all pages or just a specific range.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Supports text &amp; PNG/JPG logos</h2>
+      <p class="mt-1">
+        Embed crisp transparent PNG logos or bold text stamps like “DRAFT” and “CONFIDENTIAL” with exact opacity control.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

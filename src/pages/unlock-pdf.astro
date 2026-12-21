@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { UnlockPdfWorkspace } from '@/components/tools/UnlockPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'unlock-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['protect-pdf', 'merge-pdf', 'split-pdf', 'organize-pages'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Select an encrypted PDF',
+    detail: 'Load a password-protected PDF that you own or are authorized to access.',
+  },
+  {
+    title: 'Enter the correct password',
+    detail: 'Type the PDF password strictly in local browser memory to authorize decryption.',
+  },
+  {
+    title: 'Download unlocked PDF',
+    detail: 'Varxo PDF decrypts the document, verifies it opens freely, and provides your download.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can Unlock PDF remove a password I do not know?',
+    answer:
+      'No. Varxo PDF never bypasses, cracks, or guesses PDF encryption. You must supply the correct authorized password.',
+  },
+  {
+    question: 'What happens if I enter the wrong password?',
+    answer:
+      'Decryption stops immediately and displays a clear “Incorrect password” message so you can retry safely.',
+  },
+  {
+    question: 'Is my password or file transmitted anywhere?',
+    answer:
+      'No. Decryption runs locally inside a browser Web Worker using @cantoo/pdf-lib.',
+  },
+  {
+    question: 'What if I upload a PDF that is already unlocked?',
+    answer:
+      'Varxo PDF detects unencrypted PDFs automatically and lets you know no unlocking is needed.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Unlock PDF Online Free — Decrypt Authorized PDFs Locally"
+  seoDescription="Remove password protection from PDFs you own using the correct password directly in your browser. Zero uploads, zero cracking, verified output."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <UnlockPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Authorized decryption only</h2>
+      <p class="mt-1">
+        Designed strictly for removing opening passwords from your own protected statements, contracts, and archives when you already know the password.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Verified unencrypted export</h2>
+      <p class="mt-1">
+        Every unlocked file is reloaded locally before download to verify it opens cleanly without requiring a password again.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { AddPageNumbersWorkspace } from '@/components/tools/AddPageNumbersWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'add-page-numbers')!;
+const relatedTools = getAvailableTools().filter((item) => ['watermark-pdf', 'add-image-to-pdf', 'merge-pdf', 'organize-pages'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Upload a PDF',
+    detail: 'Drop a PDF to preview its first page and check total page count locally.',
+  },
+  {
+    title: 'Customize placement & format',
+    detail: 'Choose position, format (1, Page 1, 1 / N, Page 1 of N), starting index, size, margin, and range.',
+  },
+  {
+    title: 'Apply & download',
+    detail: 'Stamp crisp vector page numbers in a Web Worker while keeping existing content untouched.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I skip the cover page when numbering?',
+    answer:
+      'Yes. Switch to Custom range and enter “2-N” (for example, 2-10) to start numbering on page 2 with any starting index you choose.',
+  },
+  {
+    question: 'Which number formats are supported?',
+    answer:
+      'You can choose plain numbers (“1”), “Page 1”, “1 / N”, or “Page 1 of N” across six header and footer positions.',
+  },
+  {
+    question: 'Are page numbers stamped as crisp vector text?',
+    answer:
+      'Yes. Numbers are drawn using standard embedded PDF Helvetica font so they stay sharp at any zoom level and remain searchable.',
+  },
+  {
+    question: 'Does adding page numbers upload my file?',
+    answer:
+      'No. Preview rendering and page numbering run entirely in your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Add Page Numbers to PDF Online Free — Custom Headers & Footers"
+  seoDescription="Insert customizable page numbers into PDF documents locally in your browser. Choose position, format, starting number, margins, and page range."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <AddPageNumbersWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Six header &amp; footer slots</h2>
+      <p class="mt-1">
+        Align page numbers top-left, top-center, top-right, bottom-left, bottom-center, or bottom-right with adjustable edge margin and font size.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Instant placement preview</h2>
+      <p class="mt-1">
+        Check your exact number format and corner placement directly on page 1 before writing the final PDF.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

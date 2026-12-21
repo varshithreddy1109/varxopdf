@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ProtectPdfWorkspace } from '@/components/tools/ProtectPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'protect-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['unlock-pdf', 'merge-pdf', 'watermark-pdf', 'compress-pdf'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Choose an unencrypted PDF',
+    detail: 'Drop a PDF from your device. Varxo PDF checks that it is valid and not already encrypted.',
+  },
+  {
+    title: 'Set password & permissions',
+    detail: 'Enter and confirm your open password, optional owner password, and print/copy/edit permissions.',
+  },
+  {
+    title: 'Encrypt & verify locally',
+    detail: 'AES-256 encryption runs inside a Web Worker and is round-trip verified before download.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does this apply real PDF encryption?',
+    answer:
+      'Yes. Protect PDF uses ISO 32000-2 AES-256 encryption via @cantoo/pdf-lib and automatically verifies that the saved PDF cannot be opened without your password and unlocks cleanly with it.',
+  },
+  {
+    question: 'Are my password or PDF sent to any server?',
+    answer:
+      'Never. Encryption happens locally inside a browser Web Worker—your password and document never leave your device.',
+  },
+  {
+    question: 'What is the difference between open and permissions passwords?',
+    answer:
+      'The open (user) password is required to view the PDF. The optional owner password controls permission restrictions (printing, copying, editing). If left blank, it defaults to your open password.',
+  },
+  {
+    question: 'Can I recover a lost password later?',
+    answer:
+      'No. Because Varxo PDF never stores your password and uses real AES-256 encryption, keep a safe copy of your password.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Protect PDF Online Free — AES-256 Password Encryption"
+  seoDescription="Encrypt PDF files with genuine AES-256 password protection directly in your browser. Set permissions, verify output locally, and upload nothing."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <ProtectPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Automatic round-trip verification</h2>
+      <p class="mt-1">
+        Before offering your download, Varxo PDF confirms that opening the output without a password fails and reopening it with your password succeeds with the same page count.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Standards-compliant AES-256</h2>
+      <p class="mt-1">
+        Generated encrypted PDFs follow ISO 32000-2 security standards compatible with Adobe Acrobat, Chrome, Firefox, macOS Preview, and modern PDF readers.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

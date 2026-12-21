@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { RotatePdfWorkspace } from '@/components/tools/RotatePdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'rotate-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => item.id !== tool.id);
+
+const steps = [
+  {
+    title: 'Load your PDF',
+    detail: 'Drop a document to render every page preview locally in your browser.',
+  },
+  {
+    title: 'Rotate pages',
+    detail: 'Use per-page 90°, 180°, or 270° controls—or rotate every page at once—with live previews.',
+  },
+  {
+    title: 'Save corrected PDF',
+    detail: 'Apply permanent rotation metadata in a Web Worker and download your updated file.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Are the PDF rotations saved permanently?',
+    answer:
+      'Yes. Varxo PDF updates each page’s official PDF /Rotate angle relative to its existing orientation so it opens upright in Chrome, Acrobat, Preview, and mobile viewers.',
+  },
+  {
+    question: 'Can I rotate just one sideways page inside a large file?',
+    answer:
+      'Yes. Each page card includes independent counter-clockwise (90° CCW), 180°, and clockwise (90° CW) buttons while leaving untouched pages unchanged.',
+  },
+  {
+    question: 'Does rotating pages reduce text or image clarity?',
+    answer:
+      'No. Updating page rotation adjusts orientation metadata without re-encoding text, vector paths, or embedded photos.',
+  },
+  {
+    question: 'Are files uploaded to rotate them?',
+    answer:
+      'No. Both thumbnail previews and the final rotated PDF are generated entirely in your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Rotate PDF Online Free — Fix Page Orientation Locally"
+  seoDescription="Rotate individual PDF pages or entire documents by 90, 180, or 270 degrees in your browser. Live preview, permanent orientation fix, zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <RotatePdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Non-destructive metadata fix</h2>
+      <p class="mt-1">
+        Instead of redrawing pages onto bitmaps, Varxo PDF adjusts each page’s rotation angle natively—keeping files small and crisp.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Instant visual confirmation</h2>
+      <p class="mt-1">
+        Preview every pending change right on the page grid before clicking Apply &amp; Download so sideways scans are fixed on the first pass.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

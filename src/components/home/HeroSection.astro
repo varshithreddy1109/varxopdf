@@ -1,0 +1,77 @@
+---
+import { DropzonePreview } from './DropzonePreview';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import { TOOL_CATEGORIES } from '@/data/categories';
+
+const liveCount = getAvailableTools().length;
+---
+
+<section class="surface-grid border-b border-slate-200 bg-white">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+    <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Column: Product Positioning -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-navy-900">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent-600" aria-hidden="true"></span>
+          <span>Free · No Accounts · Browser-Based Architecture</span>
+        </div>
+
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl lg:leading-[1.12]">
+          Private PDF tools built to run directly in your browser.
+        </h1>
+
+        <p class="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          Varxo PDF is a free alternative to upload-heavy PDF platforms—built by Varxo Solutions with zero servers, zero subscriptions, and zero tracking. {liveCount} core PDF tools are live now, with {PDF_TOOLS.length - liveCount} more planned.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="/merge-pdf/"
+            class="inline-flex h-10 items-center justify-center rounded-md bg-navy-950 px-4.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
+          >
+            Open Merge PDF
+          </a>
+          <a
+            href="#tools"
+            class="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4.5 text-sm font-semibold text-navy-950 transition-colors hover:border-navy-800 hover:bg-slate-50"
+          >
+            Browse all tools
+          </a>
+        </div>
+
+        <!-- Compact Fact Strip -->
+        <dl class="mt-7 grid w-full grid-cols-3 gap-3 border-t border-slate-200 pt-5 sm:gap-4 lg:max-w-xl">
+          <div class="flex flex-col justify-between">
+            <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
+              Live Tools
+            </dt>
+            <dd class="mt-1 text-lg font-bold text-navy-950 tabular-nums">
+              {liveCount}
+            </dd>
+          </div>
+          <div class="flex flex-col justify-between">
+            <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
+              Categories
+            </dt>
+            <dd class="mt-1 text-lg font-bold text-navy-950 tabular-nums">
+              {TOOL_CATEGORIES.length}
+            </dd>
+          </div>
+          <div class="flex flex-col justify-between">
+            <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
+              Uploads
+            </dt>
+            <dd class="mt-1 text-lg font-bold text-accent-700 tabular-nums">
+              0
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Column: Interactive Local Dropzone Preview -->
+      <div class="lg:col-span-5">
+        <DropzonePreview client:load />
+      </div>
+    </div>
+  </div>
+</section>

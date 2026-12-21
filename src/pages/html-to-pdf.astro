@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { HtmlToPdfWorkspace } from '@/components/tools/HtmlToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'html-to-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['images-to-pdf', 'merge-pdf', 'add-page-numbers', 'protect-pdf'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Paste or upload HTML',
+    detail: 'Edit markup directly in the source box or upload a local .html / .htm file.',
+  },
+  {
+    title: 'Set paper & margins',
+    detail: 'Pick A4, Letter, or Legal paper, Portrait or Landscape orientation, and margin presets.',
+  },
+  {
+    title: 'Save as PDF',
+    detail: 'Open your browser’s Print dialog and choose “Save as PDF” for crisp vector output.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Why does HTML to PDF use my browser’s Print dialog?',
+    answer:
+      'Browser-native printing produces crisp vector PDFs with real selectable text, CSS tables, and proper pagination—without sending your HTML to a remote server or inflating the site with heavy rasterizer libraries.',
+  },
+  {
+    question: 'Is pasted or uploaded HTML safe?',
+    answer:
+      'Yes. Script tags, iframes, embeds, inline event handlers, and javascript: links are stripped automatically, and the live preview renders inside a script-blocked sandboxed iframe.',
+  },
+  {
+    question: 'Why didn’t my background colors print?',
+    answer:
+      'Keep “Preserve background colors & shading” checked here, and enable “Background graphics” inside your browser’s print dialog if your browser hides backgrounds by default.',
+  },
+  {
+    question: 'Do external images or fonts work offline?',
+    answer:
+      'Inline styles, data-URI images, and system fonts render completely offline. Assets loaded from remote http(s) URLs require your browser to reach them directly.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="HTML to PDF Online Free — Convert HTML via Local Print Engine"
+  seoDescription="Convert HTML markup or local .html files to selectable-text PDFs privately using your browser’s print engine. Set paper size, orientation, and margins."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <HtmlToPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Crisp vector text output</h2>
+      <p class="mt-1">
+        Unlike screenshot-based converters that output blurry bitmaps, browser-native PDF printing keeps headings, links, tables, and body text sharp and searchable.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Sanitized local preview</h2>
+      <p class="mt-1">
+        Executable scripts and unsafe handlers are stripped before rendering inside a sandboxed preview frame with zero server uploads.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

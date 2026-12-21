@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ImagesToPdfWorkspace } from '@/components/tools/ImagesToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'images-to-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => item.id !== tool.id);
+
+const steps = [
+  {
+    title: 'Add JPG or PNG images',
+    detail: 'Drop one or multiple photos, receipts, or scans directly from your computer or phone.',
+  },
+  {
+    title: 'Order & configure layout',
+    detail: 'Arrange image order and pick page size (A4, Letter, Legal, or Fit), orientation, and margins.',
+  },
+  {
+    title: 'Create and download PDF',
+    detail: 'Preview the sheet framing and generate a clean multi-page PDF locally in your browser.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Which image formats are supported?',
+    answer:
+      'Images to PDF supports JPG, JPEG, and PNG files and verifies each file’s actual magic-byte header before embedding it into the PDF.',
+  },
+  {
+    question: 'Will phone photos appear sideways?',
+    answer:
+      'No. Varxo PDF checks JPEG EXIF orientation metadata and normalizes rotated camera photos upright inside your browser before placing them on PDF pages.',
+  },
+  {
+    question: 'Which page sizes and margins can I choose?',
+    answer:
+      'You can pick A4, US Letter, US Legal, or Fit to Image Size, choose Auto/Portrait/Landscape orientation, and set No margin (0 pt), Small (24 pt), or Medium (48 pt).',
+  },
+  {
+    question: 'Are my photos uploaded to a server?',
+    answer:
+      'No. Image decoding, EXIF uprighting, and PDF assembly run strictly locally inside your browser with zero external uploads.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Images to PDF Online Free — Convert JPG & PNG to PDF"
+  seoDescription="Convert JPG, JPEG, and PNG images into a multi-page PDF in your browser. Reorder photos, adjust page size, orientation, and margins with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <ImagesToPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">EXIF-aware photo handling</h2>
+      <p class="mt-1">
+        Smartphone JPEGs often store rotation in EXIF metadata rather than pixel order. When non-default orientation tags are detected, Varxo PDF automatically renders them upright.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Lossless PNG &amp; native JPEG embedding</h2>
+      <p class="mt-1">
+        Upright JPEGs and PNGs are embedded directly without unnecessary re-compression, preserving sharpness while keeping output PDF sizes predictable.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

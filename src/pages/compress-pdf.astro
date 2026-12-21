@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { CompressPdfWorkspace } from '@/components/tools/CompressPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'compress-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['merge-pdf', 'split-pdf', 'pdf-to-images', 'organize-pages'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Select a PDF',
+    detail: 'Drop a PDF file to inspect its page count and exact original size in bytes.',
+  },
+  {
+    title: 'Choose optimization mode',
+    detail: 'Pick Lossless cleanup to preserve selectable text, or Balanced/Strong image downsampling for scans.',
+  },
+  {
+    title: 'Review real savings',
+    detail: 'Compare exact original vs. output file sizes and actual reduction percentage before downloading.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does Compress PDF keep text selectable?',
+    answer:
+      'Yes in Lossless cleanup mode, which repacks PDF object streams and optionally strips metadata without touching page content. Balanced and Strong modes re-render pages as compressed JPEGs to shrink heavy scans, which turns text into images.',
+  },
+  {
+    question: 'Why did my PDF get smaller by 0% or very little?',
+    answer:
+      'Already-optimized, text-only, or tiny PDFs often have little redundant data left to remove. Varxo PDF reports actual output size honestly and never fabricates compression savings.',
+  },
+  {
+    question: 'Are my files uploaded for compression?',
+    answer:
+      'No. Both structural optimization and canvas JPEG downsampling run strictly locally inside your browser.',
+  },
+  {
+    question: 'What is the maximum file size?',
+    answer:
+      'Files up to 100 MB per PDF are accepted, limited only by your device’s available browser RAM.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Compress PDF Online Free — Honest Local Optimization"
+  seoDescription="Optimize and compress PDF files directly in your browser. Choose lossless cleanup or scan downsampling and view real byte savings with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <CompressPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Transparent before/after metrics</h2>
+      <p class="mt-1">
+        Every run displays exact original size, output size, and percentage change—explicitly warning you when a file cannot be meaningfully reduced.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Lossless vs. scan optimization</h2>
+      <p class="mt-1">
+        Start with Lossless cleanup for contracts and digital exports. Switch to Balanced or Strong image-based mode when shrinking bulky scanned PDFs.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

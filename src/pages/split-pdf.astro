@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { SplitPdfWorkspace } from '@/components/tools/SplitPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'split-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => item.id !== tool.id);
+
+const steps = [
+  {
+    title: 'Upload one PDF',
+    detail: 'Load a PDF from your device to generate crisp page thumbnails locally via PDF.js.',
+  },
+  {
+    title: 'Pick pages or ranges',
+    detail: 'Click individual thumbnails or type ranges like “1-3, 5” and choose single PDF or ZIP output.',
+  },
+  {
+    title: 'Export immediately',
+    detail: 'Download either one extracted PDF or a ZIP archive containing one file per selected page.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I extract specific non-consecutive pages?',
+    answer:
+      'Yes. Click the exact thumbnails you want or type comma-separated pages and ranges such as “1, 4-6, 9” to extract them in sorted order.',
+  },
+  {
+    question: 'How does Separate PDFs ZIP mode work?',
+    answer:
+      'When you select Separate PDFs and choose more than one page, Varxo PDF builds an individual PDF for each page and packages them into a single ZIP file inside your browser using fflate.',
+  },
+  {
+    question: 'Will my PDF lose quality when split?',
+    answer:
+      'No. Splitting copies PDF page objects directly without converting pages into screenshots, preserving selectable text and embedded graphics.',
+  },
+  {
+    question: 'Does preview rendering transmit my document?',
+    answer:
+      'No. Page thumbnails are rendered on local HTML5 canvas elements via a bundled same-origin PDF.js worker and revoked from memory when you reset.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Split PDF Online Free — Extract Pages or Save as ZIP"
+  seoDescription="Split PDF files by page thumbnails or ranges directly in your browser. Extract selected pages to one PDF or download individual PDFs as a ZIP."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <SplitPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Visual + range selection</h2>
+      <p class="mt-1">
+        Selections stay synchronized between clickable thumbnails and the range input field, making it fast to isolate a few pages or slice large reports.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Two practical export options</h2>
+      <p class="mt-1">
+        Choose a single merged PDF of extracted pages for sharing, or export every selected page into its own cleanly numbered PDF inside a ZIP archive.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { AddImageToPdfWorkspace } from '@/components/tools/AddImageToPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'add-image-to-pdf')!;
+const relatedTools = getAvailableTools().filter((item) => ['watermark-pdf', 'images-to-pdf', 'add-page-numbers', 'organize-pages'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Load an existing PDF',
+    detail: 'Drop a PDF file to render crisp page previews and pick your target page.',
+  },
+  {
+    title: 'Insert & position images',
+    detail: 'Add one or more JPG/PNG images, adjust page target, X/Y position, width, and opacity.',
+  },
+  {
+    title: 'Preview & export PDF',
+    detail: 'Inspect placements directly over the live page preview and save the updated document.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I add multiple images to different pages?',
+    answer:
+      'Yes. Add as many JPG, JPEG, or PNG images as you need and assign each image to its own target page, position, size, and opacity.',
+  },
+  {
+    question: 'Which image formats are accepted?',
+    answer:
+      'JPG, JPEG, and PNG files are supported, validated by magic bytes, and automatically oriented upright for JPEG camera photos.',
+  },
+  {
+    question: 'Will existing text and graphics in my PDF stay intact?',
+    answer:
+      'Yes. Added images are layered cleanly over the target PDF page without altering original text or vector elements.',
+  },
+  {
+    question: 'Are my files uploaded anywhere?',
+    answer:
+      'No. Preview rendering, image normalization, and final PDF assembly happen entirely inside your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Add Images to PDF Online Free — Place JPG & PNG on Pages"
+  seoDescription="Insert JPG, JPEG, or PNG images onto any page of an existing PDF in your browser. Adjust position, size, opacity, and preview live with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <AddImageToPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Great for logos, stamps &amp; scans</h2>
+      <p class="mt-1">
+        Drop company logos, handwritten signatures saved as PNG, or reference photos onto contracts, forms, and invoices in seconds.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Accurate coordinate mapping</h2>
+      <p class="mt-1">
+        Positions set visually via percentage sliders and quick presets map directly onto PDF page dimensions while preserving image aspect ratios.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

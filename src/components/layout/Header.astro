@@ -1,0 +1,124 @@
+---
+import { PRIMARY_NAV_LINKS } from '@/features/navigation/navLinks';
+import { SITE_CONFIG } from '@/lib/seo';
+import { MobileMenu } from './MobileMenu';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
+  <div class="relative mx-auto flex h-15 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <!-- Brand Lockup -->
+    <div class="flex min-w-0 items-center gap-3">
+      <a
+        href="/"
+        class="inline-flex shrink-0 items-center gap-2 rounded-md py-1 focus-visible:outline-2"
+        aria-label="Varxo PDF home"
+      >
+        <img
+          src="/icons/varxo-pdf-logo.svg"
+          alt="Varxo PDF"
+          width="148"
+          height="29"
+          class="h-7 w-auto"
+          loading="eager"
+          decoding="async"
+        />
+      </a>
+      <span class="hidden h-4 w-px bg-slate-200 sm:inline-block" aria-hidden="true"></span>
+      <a
+        href={SITE_CONFIG.parentCompanyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden truncate text-xs text-slate-500 transition-colors hover:text-navy-900 sm:inline-block"
+      >
+        by {SITE_CONFIG.parentCompany}
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {PRIMARY_NAV_LINKS.map((link) => {
+        const isActive =
+          link.href === '/privacy/' && currentPath.startsWith('/privacy');
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-slate-100 text-navy-950'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-navy-950',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Desktop Utility Controls -->
+    <div class="hidden items-center gap-2.5 md:flex">
+      <button
+        type="button"
+        id="header-search-trigger"
+        class="inline-flex h-8.5 items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-navy-900"
+        aria-label="Jump to tool search"
+      >
+        <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="hidden lg:inline">Search tools</span>
+        <kbd class="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500 lg:inline">
+          /
+        </kbd>
+      </button>
+
+      <a
+        href="/#roadmap-status"
+        class="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-accent-200 bg-accent-50 px-2.5 text-xs font-semibold text-accent-700 transition-colors hover:bg-accent-100"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+        Phase 3
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Toggle -->
+    <MobileMenu client:load currentPath={currentPath} />
+  </div>
+</header>
+
+<script>
+  const trigger = document.getElementById('header-search-trigger');
+  const focusSearch = () => {
+    const input = document.getElementById('tool-search-input');
+    if (input instanceof HTMLInputElement) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => input.focus(), 180);
+    } else {
+      window.location.href = '/#tools';
+    }
+  };
+
+  trigger?.addEventListener('click', focusSearch);
+
+  window.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    const isTyping =
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
+        target.isContentEditable);
+
+    if (event.key === '/' && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const input = document.getElementById('tool-search-input');
+      if (input instanceof HTMLInputElement) {
+        event.preventDefault();
+        focusSearch();
+      }
+    }
+  });
+</script>

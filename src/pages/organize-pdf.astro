@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { OrganizePdfWorkspace } from '@/components/tools/OrganizePdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'organize-pages')!;
+const relatedTools = getAvailableTools().filter((item) => item.id !== tool.id);
+
+const steps = [
+  {
+    title: 'Open your PDF',
+    detail: 'Load a PDF file locally to generate page thumbnails and view its original sequence.',
+  },
+  {
+    title: 'Reorder or delete',
+    detail: 'Drag thumbnails (or use left/right buttons) to rearrange pages and select multiple pages to delete.',
+  },
+  {
+    title: 'Preview & export',
+    detail: 'Verify the resulting order strip and save the clean organized PDF directly to your device.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I delete several pages at once?',
+    answer:
+      'Yes. Click multiple thumbnails (or use Select all) and press Delete selected. You can restore the original order at any time before downloading.',
+  },
+  {
+    question: 'Does reordering work on touchscreens and keyboards?',
+    answer:
+      'Yes. Alongside drag-and-drop, every page card has accessible Move Left, Move Right, Select, and Delete buttons that work smoothly on mobile and with keyboards.',
+  },
+  {
+    question: 'Can I delete every page in a PDF?',
+    answer:
+      'A valid PDF document requires at least one page, so Varxo PDF prevents removing the final remaining page and notifies you clearly.',
+  },
+  {
+    question: 'Is my organized PDF processed privately?',
+    answer:
+      'Yes. Rebuilding the page tree happens locally in a browser Web Worker—no document bytes are sent to any server.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Organize PDF Online Free — Reorder & Delete PDF Pages"
+  seoDescription="Reorder PDF pages with drag-and-drop and delete unwanted pages privately in your browser. Multi-select support, live order preview, zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <OrganizePdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Track original vs. new page numbers</h2>
+      <p class="mt-1">
+        Every card displays both its new output position (<code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-navy-900">#1</code>) and its original source number (<code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-navy-900">Orig p.3</code>), plus a summary strip above the grid.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Safe non-destructive editing</h2>
+      <p class="mt-1">
+        Your original source file on disk is never modified. Use “Restore original order” anytime to undo deletions or rearrangements cleanly.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

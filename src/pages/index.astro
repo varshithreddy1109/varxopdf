@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import { ToolCatalog } from '@/components/home/ToolCatalog';
+import PrivacyArchitectureSection from '@/components/home/PrivacyArchitectureSection.astro';
+import WhyVarxoSection from '@/components/home/WhyVarxoSection.astro';
+import FaqSection from '@/components/home/FaqSection.astro';
+import { HOME_FAQ } from '@/data/faq';
+import {
+  SITE_CONFIG,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebApplicationSchema,
+  buildWebSiteSchema,
+} from '@/lib/seo';
+
+const structuredData = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  buildWebApplicationSchema(),
+  buildFaqSchema(HOME_FAQ),
+];
+---
+
+<BaseLayout
+  title="Varxo PDF — Free, Browser-Based PDF Toolkit by Varxo Solutions"
+  description={SITE_CONFIG.defaultDescription}
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <HeroSection />
+  <ToolCatalog client:load />
+  <PrivacyArchitectureSection />
+  <WhyVarxoSection />
+  <FaqSection />
+</BaseLayout>

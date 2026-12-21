@@ -1,0 +1,72 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfToJpgWorkspace } from '@/components/tools/PdfToJpgWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'pdf-to-images')!;
+const relatedTools = getAvailableTools().filter((item) => ['images-to-pdf', 'split-pdf', 'compress-pdf', 'rotate-pdf'].includes(item.id));
+
+const steps = [
+  {
+    title: 'Select a PDF',
+    detail: 'Load your PDF locally to detect page count and configure export pages.',
+  },
+  {
+    title: 'Pick quality & range',
+    detail: 'Select Compact (1×), Balanced (1.5×), or High (2×) resolution and choose all pages or a custom range.',
+  },
+  {
+    title: 'Download JPGs or ZIP',
+    detail: 'Preview rendered images, save individual JPGs per page, or download everything as one ZIP archive.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I download just one converted page?',
+    answer:
+      'Yes. Every rendered page card includes its own Download JPG button showing pixel dimensions and exact image size.',
+  },
+  {
+    question: 'How does the ZIP download work?',
+    answer:
+      'When converting multiple pages, click Download All (ZIP) to bundle all numbered JPG files locally using fflate.',
+  },
+  {
+    question: 'What resolution should I choose?',
+    answer:
+      'Balanced (1.5×, 82% quality) works well for screen sharing and email. High (2×, 92% quality) gives sharper fine text for presentations or archiving.',
+  },
+  {
+    question: 'Is rendering performed on a remote server?',
+    answer:
+      'No. PDF.js renders every page onto a local browser canvas via a bundled same-origin worker.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="PDF to JPG Online Free — Export Pages as Images or ZIP"
+  seoDescription="Convert PDF pages to high-quality JPG images locally with PDF.js. Choose resolution presets, preview output, and download individual JPGs or a ZIP."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <PdfToJpgWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Same-origin PDF.js rendering</h2>
+      <p class="mt-1">
+        Uses Varxo PDF’s bundled local PDF.js worker and releases canvas memory immediately after encoding each page to keep large exports responsive.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Individual or batch export</h2>
+      <p class="mt-1">
+        Save single pages directly as JPG or bundle the entire converted range into one cleanly named ZIP file.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

@@ -1,0 +1,7 @@
+# Varxo PDF — Production Robots Policy
+# Canonical domain: https://varxopdf.netlify.app
+
+User-agent: *
+Allow: /
+
+Sitemap: https://varxopdf.netlify.app/sitemap-index.xml

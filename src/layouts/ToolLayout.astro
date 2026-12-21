@@ -1,0 +1,41 @@
+---
+import type { BreadcrumbItem, FaqItem, PdfTool } from '@/types';
+import { CATEGORY_MAP } from '@/data/categories';
+import { buildFaqSchema, buildWebApplicationSchema } from '@/lib/seo';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+
+interface Props {
+  tool: PdfTool;
+  seoTitle?: string;
+  seoDescription?: string;
+  faq?: FaqItem[];
+}
+
+const { tool, seoTitle, seoDescription, faq = [] } = Astro.props;
+const category = CATEGORY_MAP[tool.category];
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: category.name, href: `/#${category.anchor}` },
+  { name: tool.name, href: tool.plannedRoute },
+];
+
+const structuredData = [
+  buildWebApplicationSchema(),
+  ...(faq.length > 0 ? [buildFaqSchema(faq)] : []),
+];
+---
+
+<BaseLayout
+  title={seoTitle ?? `${tool.name} — Free Online Tool`}
+  description={seoDescription ?? tool.description}
+  canonicalPath={tool.plannedRoute}
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs items={breadcrumbs} className="mb-6" />
+    <slot />
+  </div>
+</BaseLayout>

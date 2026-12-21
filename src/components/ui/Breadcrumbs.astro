@@ -1,0 +1,52 @@
+---
+import type { BreadcrumbItem } from '@/types';
+
+interface Props {
+  items: BreadcrumbItem[];
+  className?: string;
+}
+
+const { items, className = '' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <nav aria-label="Breadcrumb" class={`text-xs text-slate-600 ${className}`}>
+    <ol class="flex flex-wrap items-center gap-1.5">
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {index > 0 && (
+              <svg
+                class="h-3.5 w-3.5 text-slate-400"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 4 4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+            {isLast ? (
+              <span aria-current="page" class="font-medium text-navy-900">
+                {item.name}
+              </span>
+            ) : (
+              <a
+                href={item.href}
+                class="hover:text-accent-700 transition-colors underline-offset-2 hover:underline"
+              >
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
