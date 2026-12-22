@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ResizePdfWorkspace } from '@/components/edit/ResizePdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'resize-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['crop-pdf', 'rotate-pdf', 'compress-pdf', 'images-to-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Select your PDF',
+    detail: 'Load a single-page or mixed-size document to inspect its current page dimensions locally.',
+  },
+  {
+    title: 'Choose target page size',
+    detail: 'Pick A4, A3, US Letter, Legal, or custom mm/in/pt dimensions with orientation and scaling mode.',
+  },
+  {
+    title: 'Download resized PDF',
+    detail: 'Embed every page vectorially onto the new canvas size and save immediately.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Which paper size presets are included?',
+    answer:
+      'Built-in presets include A4 (210 × 297 mm), A3 (297 × 420 mm), US Letter (8.5 × 11 in), US Legal (8.5 × 14 in), and Custom dimensions in millimeters (mm), inches (in), or points (pt).',
+  },
+  {
+    question: 'What is the difference between Fit & center and Keep original size?',
+    answer:
+      'Fit & center scales each page proportionally so all content fits inside the new paper size with zero clipping. Keep original size centers content at 100% scale on the new canvas.',
+  },
+  {
+    question: 'Does resizing blur text or logos?',
+    answer:
+      'No. Original pages are embedded as vector Form XObjects inside the new pages, keeping text and vector lines crisp at any zoom level.',
+  },
+  {
+    question: 'Can I preserve portrait/landscape orientation per page?',
+    answer:
+      'Yes. Choose Match original orientation to automatically keep landscape slides wide and portrait sheets tall.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="PDF Page Size — Resize PDF to A4, A3, Letter, Legal or Custom"
+  seoDescription="Resize PDF pages to A4, A3, Letter, Legal, or custom mm/in/pt dimensions with vector scaling and orientation control directly in your browser."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <ResizePdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Standardize mixed-size packets</h2>
+      <p class="mt-1">
+        Normalize receipts, scans, US Letter forms, and A4 attachments into one uniform print-ready paper size without leaving your browser.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Vector scaling, zero rasterization</h2>
+      <p class="mt-1">
+        Resized documents embed original page streams directly so text stays selectable and crisp when printed or zoomed.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

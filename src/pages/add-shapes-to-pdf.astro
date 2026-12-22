@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { AddShapesWorkspace } from '@/components/edit/AddShapesWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'add-shapes-to-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['edit-pdf', 'add-image-to-pdf', 'watermark-pdf', 'sign-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Open your PDF',
+    detail: 'Drop a PDF to load an interactive page preview right inside your browser.',
+  },
+  {
+    title: 'Draw vector shapes',
+    detail: 'Select rectangle, circle/ellipse, line, or arrow and customize stroke color, fill, width, and opacity.',
+  },
+  {
+    title: 'Save your marked-up PDF',
+    detail: 'Export crisp vector geometry layered cleanly over existing pages with zero uploads.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Which shape types are supported?',
+    answer:
+      'You can add rectangles, circles/ellipses, straight lines, and directional arrows with arrowheads—each supporting stroke color, optional fill color (for rectangles and ellipses), stroke width, and opacity.',
+  },
+  {
+    question: 'Are shapes crisp when zoomed in or printed?',
+    answer:
+      'Yes. Shapes are written as native PDF vector drawing instructions rather than blurry raster bitmaps.',
+  },
+  {
+    question: 'Can I place shapes on different pages before downloading?',
+    answer:
+      'Yes. Navigate between pages, place shapes on any page, undo or delete individual shapes, and export everything together in one PDF.',
+  },
+  {
+    question: 'Is my PDF ever uploaded anywhere?',
+    answer:
+      'No. All preview rendering and vector shape drawing run locally in your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Add Shapes to PDF Online Free — Rectangles, Circles, Lines & Arrows"
+  seoDescription="Draw vector rectangles, circles, ellipses, lines, and arrows onto PDF pages with custom colors, fill, width, and opacity. 100% browser-based with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <AddShapesWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Native vector graphics</h2>
+      <p class="mt-1">
+        Every callout box, circle highlight, divider line, and arrow is drawn with crisp PDF vector paths for print-quality clarity.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Flexible styling controls</h2>
+      <p class="mt-1">
+        Pick exact stroke color, optional translucent or solid fill, border thickness, and opacity, with quick undo and per-shape deletion.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

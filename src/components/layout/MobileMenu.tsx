@@ -83,7 +83,7 @@ export function MobileMenu({ currentPath }: MobileMenuProps) {
 
             <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5 rounded border border-accent-200 bg-accent-50 px-2 py-1 font-medium text-accent-700">
-                v1.4 · 25 Live Tools
+                v1.5 · 33 Live Tools
               </span>
               <a
                 href={SITE_CONFIG.parentCompanyUrl}

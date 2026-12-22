@@ -33,7 +33,11 @@ export type ToolIconName =
   | 'diff'
   | 'file-code'
   | 'clipboard-check'
-  | 'image-plus';
+  | 'image-plus'
+  | 'maximize'
+  | 'replace'
+  | 'shapes'
+  | 'form';
 
 export interface ToolCategory {
   id: ToolCategoryId;

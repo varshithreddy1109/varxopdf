@@ -13,6 +13,7 @@ import {
   bytesToPdfBlob,
   formatOutputFilename,
   inspectPdfBytes,
+  parsePageRanges,
   renderPdfThumbnails,
   revokeObjectUrls,
   runPdfWorkerTask,
@@ -37,6 +38,7 @@ export function OrganizePdfWorkspace() {
   const [pageOrder, setPageOrder] = useState<number[]>([]);
   /** Multi-select set of original 0-based page indices */
   const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [deleteRangeInput, setDeleteRangeInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isRendering, setIsRendering] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -160,6 +162,26 @@ export function OrganizePdfWorkspace() {
     }
     setPageOrder(remaining);
     setSelected(new Set());
+    setResult(null);
+    setError(null);
+  };
+
+  const deleteByRange = () => {
+    if (!sourceFile) return;
+    const parsed = parsePageRanges(deleteRangeInput, sourceFile.pageCount);
+    if (parsed.error) {
+      setError(parsed.error);
+      return;
+    }
+    const toRemove = new Set(parsed.indices);
+    const remaining = pageOrder.filter((idx) => !toRemove.has(idx));
+    if (remaining.length === 0) {
+      setError('You must keep at least one page in the document.');
+      return;
+    }
+    setPageOrder(remaining);
+    setSelected(new Set());
+    setDeleteRangeInput('');
     setResult(null);
     setError(null);
   };
@@ -312,6 +334,28 @@ export function OrganizePdfWorkspace() {
                   Restore original order
                 </button>
               )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <label htmlFor="org-delete-range" className="text-[11px] font-semibold text-slate-600">
+                Delete range:
+              </label>
+              <input
+                id="org-delete-range"
+                type="text"
+                value={deleteRangeInput}
+                onChange={(e) => setDeleteRangeInput(e.target.value)}
+                placeholder={`e.g. 2-${sourceFile.pageCount}`}
+                className="h-7.5 w-32 rounded border border-slate-300 bg-white px-2 font-mono text-[11px] text-navy-950"
+              />
+              <button
+                type="button"
+                disabled={!deleteRangeInput.trim() || isProcessing}
+                onClick={deleteByRange}
+                className="inline-flex h-7.5 items-center rounded border border-red-200 bg-red-50 px-2.5 text-[11px] font-semibold text-red-700 hover:bg-red-100 disabled:opacity-45"
+              >
+                Remove range
+              </button>
             </div>
           </div>
 

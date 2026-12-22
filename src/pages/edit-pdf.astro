@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { EditPdfWorkspace } from '@/components/edit/EditPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'edit-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['add-shapes-to-pdf', 'sign-pdf', 'watermark-pdf', 'fill-pdf-forms'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Open your PDF locally',
+    detail: 'Select or drop a PDF to render an interactive page preview directly in browser memory.',
+  },
+  {
+    title: 'Place overlays & annotations',
+    detail: 'Add new text labels, translucent highlight bands, or standard PDF sticky-note annotations on any page.',
+  },
+  {
+    title: 'Export updated PDF',
+    detail: 'Save a valid downloadable PDF containing all added overlays and annotations with zero uploads.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does Edit PDF rewrite original text inside the document?',
+    answer:
+      'No. This browser-based editor adds new text overlays, translucent highlights, and standard PDF /Text sticky-note annotations on top of existing pages. It preserves original source text intact and does not claim to reflow or rewrite embedded PDF text streams.',
+  },
+  {
+    question: 'Will sticky-note annotations open in Adobe Acrobat or Chrome?',
+    answer:
+      'Yes. Sticky notes are written as genuine ISO 32000 PDF /Text annotation dictionaries with title, contents, and color attributes recognized by standard PDF viewers.',
+  },
+  {
+    question: 'Can I undo or remove an item before saving?',
+    answer:
+      'Yes. You can inspect the list of placed overlays, remove individual items, undo the latest addition, or reset the workspace before exporting.',
+  },
+  {
+    question: 'Is my document uploaded to a server?',
+    answer:
+      'No. Rendering, overlay placement, and PDF saving execute entirely in your browser using PDF.js and pdf-lib.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Edit PDF Online Free — Add Text, Highlights & Sticky Notes"
+  seoDescription="Add text overlays, highlights, and real PDF sticky-note annotations to existing PDF pages directly in your browser. Zero uploads, no account required."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <EditPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Overlay &amp; annotation editing</h2>
+      <p class="mt-1">
+        Add crisp text callouts, color-coded highlight rectangles, and real PDF sticky-note comments without damaging underlying vector text or images.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Honest scope disclosure</h2>
+      <p class="mt-1">
+        Original source text encoded inside a PDF is preserved read-only. Rewriting or reflowing existing font streams requires dedicated desktop authoring software.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

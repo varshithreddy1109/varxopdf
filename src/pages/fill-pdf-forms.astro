@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { FillFormsWorkspace } from '@/components/edit/FillFormsWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'fill-pdf-forms')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['sign-pdf', 'edit-pdf', 'protect-pdf', 'compress-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Inspect your PDF form',
+    detail: 'Load an interactive PDF to detect supported AcroForm fields, read-only flags, and any unsupported field types.',
+  },
+  {
+    title: 'Enter field values',
+    detail: 'Complete text fields, checkboxes, radio groups, and dropdown/option lists in a clean structured editor.',
+  },
+  {
+    title: 'Export filled or flattened PDF',
+    detail: 'Keep fields editable or enable Flatten form fields to lock values visually into the page content.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Which interactive PDF form fields are supported?',
+    answer:
+      'Standard AcroForm text inputs, checkboxes, radio button groups, dropdown menus, and single-select option lists are detected and updated cleanly via pdf-lib.',
+  },
+  {
+    question: 'What happens with XFA or unusual dynamic forms?',
+    answer:
+      'If a PDF uses legacy Adobe XFA forms or unsupported widget types, the inspector explicitly flags them so you know before exporting instead of silently losing data.',
+  },
+  {
+    question: 'What does flattening a form do?',
+    answer:
+      'Flattening bakes entered values directly onto the page so fields can no longer be edited casually and render reliably across mobile viewers and printers.',
+  },
+  {
+    question: 'Can I fill a scanned flat PDF that has no interactive fields?',
+    answer:
+      'If a PDF contains no AcroForm fields, use Edit PDF to overlay text boxes or Sign PDF to add a signature visually.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Fill PDF Forms Online Free — Interactive AcroForm Filler"
+  seoDescription="Detect and fill interactive PDF AcroForm fields—text boxes, checkboxes, radio buttons, and dropdowns—with optional flattening directly in your browser."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <FillFormsWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Transparent field inspection</h2>
+      <p class="mt-1">
+        Automatically lists field names, types, read-only status, and flags XFA or unsupported widgets so nothing is skipped silently.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Editable or flattened export</h2>
+      <p class="mt-1">
+        Leave fields interactive for continued editing, or flatten them into static content for archiving and consistent printing.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

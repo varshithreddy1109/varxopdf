@@ -1,7 +1,7 @@
 {
   "name": "varxo-pdf",
   "type": "module",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Varxo PDF — Free, privacy-first, browser-based PDF toolkit and conversion suite by Varxo Solutions.",
   "scripts": {

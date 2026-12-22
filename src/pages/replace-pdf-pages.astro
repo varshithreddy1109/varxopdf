@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ReplacePagesWorkspace } from '@/components/edit/ReplacePagesWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'replace-pdf-pages')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['organize-pages', 'split-pdf', 'merge-pdf', 'rotate-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Upload base & replacement PDFs',
+    detail: 'Select the main document you want to update and a second PDF containing the corrected pages.',
+  },
+  {
+    title: 'Map target pages',
+    detail: 'Choose which base page number to swap and select the exact replacement page thumbnail.',
+  },
+  {
+    title: 'Build updated PDF',
+    detail: 'Replace the selected pages locally while keeping every other page in exact original order.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can I replace multiple pages in one export?',
+    answer:
+      'Yes. Add as many base-to-replacement page mappings as needed, inspect them in the queue, and export once.',
+  },
+  {
+    question: 'Are unchanged pages preserved intact?',
+    answer:
+      'Yes. Unmapped pages are copied directly from your original base PDF without re-encoding or rasterizing.',
+  },
+  {
+    question: 'Can the replacement PDF have different page dimensions?',
+    answer:
+      'Yes. Inserted replacement pages retain their own native dimensions and vector quality inside the resulting PDF.',
+  },
+  {
+    question: 'Do you also support deleting or reordering pages?',
+    answer:
+      'Yes. Use Organize PDF to rearrange pages with drag-and-drop or delete page ranges without needing a second document.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Replace PDF Pages Online Free — Swap Pages From Another PDF"
+  seoDescription="Swap specific pages in a PDF using pages from another document without losing surrounding page order. 100% browser-based processing with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <ReplacePagesWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Update contracts &amp; reports cleanly</h2>
+      <p class="mt-1">
+        Swap an outdated cover sheet, revised appendix, or signed signature page directly into a finished document in seconds.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Vector page copying</h2>
+      <p class="mt-1">
+        Pages are copied natively via pdf-lib so selectable text, fonts, and embedded graphics stay crisp on every page.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { SignPdfWorkspace } from '@/components/edit/SignPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'sign-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['fill-pdf-forms', 'edit-pdf', 'protect-pdf', 'add-image-to-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Select the PDF to sign',
+    detail: 'Load your contract, consent form, or invoice locally to preview the signature page.',
+  },
+  {
+    title: 'Create your signature',
+    detail: 'Draw on the canvas pad, type your name in script style, or upload a PNG/JPG signature image.',
+  },
+  {
+    title: 'Place & download',
+    detail: 'Position and resize your signature on one or more pages, then export the signed PDF directly on your device.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does my signature ever leave my device?',
+    answer:
+      'No. Drawn strokes, typed signatures, uploaded images, and the PDF itself remain strictly inside local browser memory and are never transmitted or saved online.',
+  },
+  {
+    question: 'Is this a visual signature or a cryptographic PKI certificate signature?',
+    answer:
+      'This tool applies a visual handwritten, typed, or image signature onto PDF pages. It does not issue third-party cryptographic digital certificates (PAdES/DocuSign-style identity verification).',
+  },
+  {
+    question: 'Can I place initials or signatures on multiple pages?',
+    answer:
+      'Yes. Switch pages, adjust size and opacity, click Place on page, and repeat across as many pages as needed before downloading.',
+  },
+  {
+    question: 'Which image formats work for uploaded signatures?',
+    answer:
+      'PNG (including transparent backgrounds) and JPG/JPEG signature scans are supported.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Sign PDF Online Free — Draw, Type or Upload Signature Locally"
+  seoDescription="Sign PDF documents in your browser by drawing, typing, or uploading a PNG/JPG signature. Your signature and PDF never leave your device."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <SignPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Three ways to sign locally</h2>
+      <p class="mt-1">
+        Use the touch- and mouse-friendly drawing pad, generate a clean typed signature, or upload an existing PNG/JPG signature scan.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Private visual e-signatures</h2>
+      <p class="mt-1">
+        Unlike cloud signing portals, Varxo PDF stores zero copies of your signature or agreement—everything finishes inside your browser tab.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

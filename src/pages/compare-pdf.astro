@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { ComparePdfWorkspace } from '@/components/edit/ComparePdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'compare-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['pdf-to-text', 'edit-pdf', 'merge-pdf', 'replace-pdf-pages'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Select Original & Revised PDFs',
+    detail: 'Drop two versions of a contract, report, or slide deck to inspect locally in browser memory.',
+  },
+  {
+    title: 'Review page, text & visual diffs',
+    detail: 'Compare total page counts, line-by-line extracted text changes, and pixel-level visual differences.',
+  },
+  {
+    title: 'Inspect every changed page',
+    detail: 'Switch between Side-by-side view and Diff highlight overlay to spot subtle formatting or content edits.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'What kinds of differences does Compare PDF detect?',
+    answer:
+      'It checks page-count differences, runs a line-by-line diff over extracted text per page, and performs pixel-level visual comparisons between rendered page canvases.',
+  },
+  {
+    question: 'Does it work on scanned image-only PDFs?',
+    answer:
+      'Visual side-by-side and pixel-diff overlays still work on scanned pages, though text diffs require selectable text embedded inside the PDFs.',
+  },
+  {
+    question: 'Are sensitive contract revisions uploaded anywhere?',
+    answer:
+      'No. Both documents are parsed, diffed, and rendered strictly inside your browser tab with zero network transmission.',
+  },
+  {
+    question: 'What if the two PDFs have different page counts?',
+    answer:
+      'The summary highlights exact page count additions or removals, and lets you inspect unmatched trailing pages directly.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Compare PDF Online Free — Text & Visual Diff Checker"
+  seoDescription="Compare two PDF revisions side by side in your browser with page-count summaries, line-by-line text diffs, and pixel-level visual overlays. Zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <ComparePdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Text + visual verification</h2>
+      <p class="mt-1">
+        Catch reworded clauses with structured line-by-line diffs and spot shifted diagrams, logos, or layout edits with pixel-level visual overlays.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Zero cloud review portals</h2>
+      <p class="mt-1">
+        Review confidential legal drafts, invoices, and academic revisions privately on your own device without uploading either version.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { CropPdfWorkspace } from '@/components/edit/CropPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'crop-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['resize-pdf', 'rotate-pdf', 'organize-pages', 'compress-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Load your PDF',
+    detail: 'Drop a PDF to preview page dimensions and render a crisp thumbnail of the target page.',
+  },
+  {
+    title: 'Adjust crop margins visually',
+    detail: 'Set top, bottom, left, and right margins in points (pt) and choose all pages or a custom range.',
+  },
+  {
+    title: 'Export cropped PDF',
+    detail: 'Update PDF page bounds locally while preserving vector sharpness and selectable text.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does cropping reduce text sharpness or rasterize pages?',
+    answer:
+      'No. Crop PDF updates the vector CropBox and MediaBox page dictionaries directly inside the PDF without converting pages to images.',
+  },
+  {
+    question: 'Can I crop only specific pages?',
+    answer:
+      'Yes. Switch between All pages and a custom page range (for example, 1-3, 5) to trim margins selectively.',
+  },
+  {
+    question: 'What happens if crop margins are too large?',
+    answer:
+      'The tool validates remaining page dimensions and prevents cropping smaller than 36 × 36 pt so pages cannot become blank or invalid.',
+  },
+  {
+    question: 'Does cropping permanently remove content outside the box?',
+    answer:
+      'Cropping updates visible page dimensions across standard viewers by adjusting page boxes. To permanently obscure confidential text, avoid relying on cropping alone.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Crop PDF Online Free — Trim Margins Visually in Browser"
+  seoDescription="Trim whitespace and excess margins on selected or all PDF pages with live visual preview controls. Fast, lossless vector cropping with zero file uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <CropPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Lossless page-box trimming</h2>
+      <p class="mt-1">
+        Adjusts both CropBox and MediaBox coordinates so trimmed dimensions apply consistently across browsers, desktop viewers, and print workflows.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Safe dimension validation</h2>
+      <p class="mt-1">
+        Live preview outlines the exact kept area and protects against accidental over-cropping across mixed-size documents.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>
