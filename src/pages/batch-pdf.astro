@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BatchProcessorWorkspace } from '@/components/experience/BatchProcessorWorkspace';
+---
+
+<BaseLayout
+  title="Batch PDF Processor — Process Multiple PDFs Locally | Varxo PDF"
+  description="Safely batch rotate, compress, flatten forms, strip metadata, or extract text across multiple PDF files locally inside your browser with ZIP export and retry support."
+  canonicalPath="/batch-pdf/"
+>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-500">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-navy-950">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-navy-950">Batch Processor</li>
+      </ol>
+    </nav>
+
+    <header class="mb-6 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="text-xs font-semibold tracking-wider text-accent-700 uppercase">
+          Multi-File Workflow
+        </p>
+        <span class="rounded border border-accent-200 bg-accent-50 px-2 py-0.5 text-[11px] font-semibold text-accent-700">
+          Runs locally in browser
+        </span>
+      </div>
+      <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        Batch PDF Processor
+      </h1>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Queue multiple PDFs for safe single-in, single-out operations—rotate, lossless compress, flatten AcroForm fields, strip metadata, or extract plain text. Download files individually or all together in a ZIP archive.
+      </p>
+    </header>
+
+    <section
+      aria-label="Batch PDF processor workspace"
+      data-workspace-root
+      class="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-6"
+    >
+      <BatchProcessorWorkspace client:load />
+      <p class="mt-4 text-xs text-slate-600">
+        Your files stay on your device. Batch operations run sequentially in your browser with zero uploads.
+      </p>
+    </section>
+
+    <section class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+      <div class="rounded-lg border border-slate-200 bg-white p-4">
+        <h2 class="text-sm font-semibold text-navy-950">Which tools support batch mode?</h2>
+        <p class="mt-1">
+          Only unambiguous single-file-in, single-file-out operations (Rotate, Lossless Compress, Flatten Forms, Clean Metadata, and PDF to Text) are included. Interactive visual tools like Sign, Redact, Crop, and Compare remain single-file to prevent accidental edits.
+        </p>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-4">
+        <h2 class="text-sm font-semibold text-navy-950">Fault-tolerant queue &amp; memory cleanup</h2>
+        <p class="mt-1">
+          Files run sequentially so memory is released between documents. If one file is corrupted or encrypted, the rest of the batch finishes cleanly and you can retry failed files individually.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

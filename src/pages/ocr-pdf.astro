@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { OcrPdfWorkspace } from '@/components/advanced/OcrPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'ocr-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['pdf-to-text', 'pdf-to-word', 'compress-pdf', 'rotate-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Select a scanned PDF',
+    detail: 'Load an image-based or scanned PDF directly in your browser with zero uploads.',
+  },
+  {
+    title: 'Run local WASM OCR',
+    detail: 'Pick resolution and page range, then recognize text using bundled Tesseract.js WebAssembly and local English traineddata.',
+  },
+  {
+    title: 'Export TXT or searchable PDF',
+    detail: 'Copy or download extracted plain text (.txt), or build a searchable PDF with invisible recognized text aligned over page scans.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does OCR PDF download language files from external CDNs?',
+    answer:
+      'No. The Tesseract.js worker, WebAssembly core, and English traineddata (~2.95 MB) are bundled and served directly from Varxo PDF so zero requests or documents leave to external OCR APIs or CDNs.',
+  },
+  {
+    question: 'How does Searchable PDF export work?',
+    answer:
+      'Each scanned page image is preserved visually, and every recognized word is drawn as invisible selectable text precisely over its detected bounding box—making the document searchable and copyable.',
+  },
+  {
+    question: 'What affects OCR recognition accuracy?',
+    answer:
+      'Accuracy depends heavily on scan resolution, lighting contrast, page skew or rotation, handwriting vs printed text, and complex multi-column layouts. Rotate sideways scans first for best results.',
+  },
+  {
+    question: 'Can I cancel a long OCR job mid-run?',
+    answer:
+      'Yes. Click Cancel OCR at any time to abort processing between pages and cleanly terminate the local WebAssembly worker.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="OCR PDF Online Free — Local Browser OCR & Searchable PDF"
+  seoDescription="Run offline-capable browser OCR on scanned PDFs using local Tesseract.js WebAssembly. Export plain text (.txt) or genuine searchable PDFs with zero uploads."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <OcrPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Bundled local English model</h2>
+      <p class="mt-1">
+        English traineddata and WASM binaries load directly from the app origin—keeping confidential scans private even on strict networks.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Searchable overlay layer</h2>
+      <p class="mt-1">
+        Recognized words keep their detected positions over the original page image so you can search, highlight, and copy text naturally.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

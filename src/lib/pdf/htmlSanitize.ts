@@ -29,12 +29,14 @@ export function sanitizeHtmlForPrint(rawHtml: string): string {
     .replace(/<embed\b[^>]*\/?>/gi, '')
     .replace(/<applet\b[\s\S]*?<\/applet>/gi, '')
     .replace(/<base\b[^>]*\/?>/gi, '')
+    .replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh["']?[^>]*\/?>/gi, '')
+    .replace(/<link\b[^>]*>/gi, '')
     // Strip inline event handler attributes (onload=, onclick=, onerror=, etc.)
     .replace(/\s+on[a-z]+\s*=\s*"[^"]*"/gi, '')
     .replace(/\s+on[a-z]+\s*=\s*'[^']*'/gi, '')
     .replace(/\s+on[a-z]+\s*=\s*[^\s>]+/gi, '')
-    // Neutralize javascript: URLs inside href/src attributes
-    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1=$2#$2');
+    // Neutralize javascript:, vbscript:, and data:text/html URLs inside href/src/formaction/xlink:href
+    .replace(/(href|src|formaction|xlink:href)\s*=\s*(["'])\s*(?:(?:javascript|vbscript)\s*:|data\s*:\s*text\/html)[^"']*\2/gi, '$1=$2#$2');
 }
 
 export interface BuildPrintableHtmlOptions {

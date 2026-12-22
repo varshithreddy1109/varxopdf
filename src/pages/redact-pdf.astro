@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { RedactPdfWorkspace } from '@/components/advanced/RedactPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'redact-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['pdf-metadata', 'protect-pdf', 'flatten-pdf', 'pdf-validator'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Load the PDF locally',
+    detail: 'Drop a PDF containing sensitive names, account numbers, or confidential blocks to preview each page.',
+  },
+  {
+    title: 'Mark redaction regions',
+    detail: 'Click and drag rectangular boxes across one or more pages, choose opaque fill color, and review your list.',
+  },
+  {
+    title: 'Reconstruct & verify',
+    detail: 'Confirm irreversibility to render pixel-only images, scrub redacted pixels solidly, and rebuild a clean PDF with automated verification.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does Redact PDF just place black rectangles over text?',
+    answer:
+      'No. Overlay boxes leave hidden text recoverable underneath. Varxo PDF renders every page to pixels, permanently overwrites pixels inside redacted regions, and builds a brand-new PDF containing only those images—discarding original content streams, fonts, annotations, forms, attachments, and metadata.',
+  },
+  {
+    question: 'Why is selectable text lost in the redacted output?',
+    answer:
+      'Raster reconstruction guarantees that zero original text streams or hidden font glyphs survive inside the exported PDF. That intentional trade-off ensures irreversible removal.',
+  },
+  {
+    question: 'Does the tool verify the exported file?',
+    answer:
+      'Yes. After saving, it re-opens the generated PDF and reports retained annotations (0), form fields (0), embedded fonts (0), XMP metadata (No), attachments (No), and whether only image XObjects remain.',
+  },
+  {
+    question: 'Should I keep a backup of the unredacted original?',
+    answer:
+      'Yes. Always save a separate backup if you need it, because permanent redaction cannot be undone once exported.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Redact PDF Online Free — Permanent Pixel-Level Content Removal"
+  seoDescription="Permanently redact sensitive PDF regions via clean raster reconstruction in your browser. Discards original text streams, annotations, metadata, and attachments."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <RedactPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">True removal, not black overlays</h2>
+      <p class="mt-1">
+        Rebuilding from pixel buffers guarantees redacted text cannot be highlighted, copied, or extracted via PDF inspection tools.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Important scope note</h2>
+      <p class="mt-1">
+        Rasterized pages lose selectable text, vectors, and some accessibility tags. Always inspect every page of the exported PDF before sharing externally.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

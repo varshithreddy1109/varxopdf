@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfValidatorWorkspace } from '@/components/advanced/PdfValidatorWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'pdf-validator')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['repair-pdf', 'pdf-metadata', 'compress-pdf', 'unlock-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Drop any PDF file',
+    detail: 'Accepts valid, encrypted, or malformed files to inspect directly in browser memory.',
+  },
+  {
+    title: 'Review categorized checks',
+    detail: 'Inspect header version, %%EOF/startxref markers, encryption, page tree count, MediaBox dimensions, forms/XFA, XMP, and tag trees.',
+  },
+  {
+    title: 'Export diagnostic report',
+    detail: 'Download the full structured report as JSON or plain text (.txt) for troubleshooting or archival notes.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does this certify PDF/A, PDF/UA, or ISO 32000 compliance?',
+    answer:
+      'No. Formal archival (PDF/A), accessibility (PDF/UA), and exhaustive ISO 32000-2 syntax validation require dedicated standards validators such as veraPDF. Those checks are explicitly marked "Not checked" rather than falsely passing.',
+  },
+  {
+    question: 'Does opening cleanly mean a PDF is fully valid?',
+    answer:
+      'No. A PDF can parse successfully in pdf-lib while still containing missing structure tags, legacy XFA forms, mismatched counts, or non-standard syntax.',
+  },
+  {
+    question: 'What happens if I upload a corrupted or encrypted PDF?',
+    answer:
+      'Instead of crashing, PDF Validator reports exact parsing errors, trailer issues, or encryption status clearly inside the diagnostic table.',
+  },
+  {
+    question: 'Are inspected files uploaded anywhere?',
+    answer:
+      'No. Every structural check and report export happens 100% locally inside your browser.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="PDF Validator — Local Structural Inspector & Diagnostic Report"
+  seoDescription="Inspect PDF headers, xref markers, encryption, page tree counts, MediaBox sizes, AcroForm/XFA, XMP, and annotations locally. Export JSON or TXT reports."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <PdfValidatorWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Honest status categories</h2>
+      <p class="mt-1">
+        Separates confirmed <strong>Pass</strong>, <strong>Warning</strong>, <strong>Error</strong>, and <strong>Not checked</strong> items so standards gaps are never obscured.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Exportable diagnostics</h2>
+      <p class="mt-1">
+        Save clean JSON or TXT inspection summaries with per-page dimensions, rotation angles, and annotation counts.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

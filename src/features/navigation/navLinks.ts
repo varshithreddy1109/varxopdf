@@ -5,7 +5,8 @@ export interface NavLink {
 
 export const PRIMARY_NAV_LINKS: NavLink[] = [
   { label: 'Tools', href: '/#tools' },
-  { label: 'Categories', href: '/#categories' },
+  { label: 'Batch', href: '/batch-pdf/' },
+  { label: 'Saved', href: '/preferences/' },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'FAQ', href: '/#faq' },
 ];

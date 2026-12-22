@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { CheckCircle2, Download, Info, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { PDF_TOOLS } from '@/data/tools';
 import { downloadBlob } from '@/lib/pdf/download';
+import { recordActivity } from '@/lib/preferences';
 import { formatBytes } from '@/lib/utils';
 
 interface ConversionResultPanelProps {
@@ -21,8 +24,29 @@ export function ConversionResultPanel({
   onAdjust,
   onReset,
 }: ConversionResultPanelProps) {
+  const recordedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const key = `${blob.size}-${formatLabel}-${detailLine}`;
+    if (recordedRef.current === key || typeof window === 'undefined') return;
+    recordedRef.current = key;
+    const path = window.location.pathname;
+    const matched = PDF_TOOLS.find((t) => path.startsWith(t.plannedRoute.replace(/\/$/, '')));
+    // Privacy: NEVER store filenames or document content
+    recordActivity({
+      toolId: matched?.id ?? 'convert',
+      toolName: matched?.name ?? 'Convert Tool',
+      status: 'success',
+      summary: `${formatLabel} · ${formatBytes(blob.size)}`,
+    });
+  }, [blob.size, formatLabel, detailLine]);
+
   return (
-    <div className="rounded-lg border border-accent-200 bg-white p-5 sm:p-6">
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-lg border border-accent-200 bg-white p-5 sm:p-6"
+    >
       <div className="flex items-start gap-3">
         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-accent-200 bg-accent-50 text-accent-700">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />

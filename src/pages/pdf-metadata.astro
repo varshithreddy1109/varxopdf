@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { PdfMetadataWorkspace } from '@/components/advanced/PdfMetadataWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'pdf-metadata')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['pdf-validator', 'redact-pdf', 'protect-pdf', 'compress-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Inspect existing metadata',
+    detail: 'Load a PDF to read standard Info dictionary properties and inspect whether an XMP /Metadata stream is present.',
+  },
+  {
+    title: 'Edit or clear fields',
+    detail: 'Update title, author, subject, keywords, creator, producer, or timestamps—or strip all supported fields and XMP data.',
+  },
+  {
+    title: 'Verify saved output',
+    detail: 'Every exported PDF is immediately re-parsed locally so you see the exact verified metadata remaining inside the file.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Which metadata fields can be edited or removed?',
+    answer:
+      'All standard PDF Info dictionary fields (Title, Author, Subject, Keywords, Creator, Producer, CreationDate, ModDate) plus the catalog XMP /Metadata XML stream.',
+  },
+  {
+    question: 'Does removing metadata strip hidden content, EXIF, or attachments?',
+    answer:
+      'No. Metadata cleaning only removes standard Info dictionary fields and the catalog XMP stream. It does not guarantee removal of embedded image EXIF data, comments, form fields, attachments, or arbitrary custom streams.',
+  },
+  {
+    question: 'Does Varxo PDF verify the cleaned metadata after saving?',
+    answer:
+      'Yes. The generated file bytes are reopened automatically and shown in a Post-Save Verified Metadata Readout before you share it.',
+  },
+  {
+    question: 'Can I inspect metadata on a password-protected PDF?',
+    answer:
+      'No. Encrypted PDFs must be unlocked first with your valid password in Unlock PDF.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="PDF Metadata Editor & Cleaner — View, Edit & Remove Info/XMP"
+  seoDescription="Inspect, edit, or strip PDF Info dictionary properties and XMP metadata streams locally in your browser, with automatic post-save verification."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <PdfMetadataWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Info dict &amp; XMP stream inspection</h2>
+      <p class="mt-1">
+        Audits both classic document properties and embedded XMP XML metadata, letting you preview and delete the XMP stream cleanly.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Post-save readout proof</h2>
+      <p class="mt-1">
+        Never guess whether a cleaning step succeeded—every export is re-parsed automatically to show verified values.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

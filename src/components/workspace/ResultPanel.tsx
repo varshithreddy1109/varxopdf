@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { CheckCircle2, Download, Info, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { PDF_TOOLS } from '@/data/tools';
 import { downloadBlob } from '@/lib/pdf/download';
+import { recordActivity } from '@/lib/preferences';
 import type { ProcessingResult } from '@/lib/pdf/types';
 import { formatBytes } from '@/lib/utils';
 
@@ -22,8 +25,29 @@ export function ResultPanel({ result, onBackToEdit, onReset }: ResultPanelProps)
     ? ((deltaBytes / result.originalSize!) * 100).toFixed(1)
     : null;
 
+  const recordedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const key = `${result.size}-${result.outputType}-${result.pageCount ?? 0}-${result.fileCount ?? 0}`;
+    if (recordedRef.current === key || typeof window === 'undefined') return;
+    recordedRef.current = key;
+    const path = window.location.pathname;
+    const matched = PDF_TOOLS.find((t) => path.startsWith(t.plannedRoute.replace(/\/$/, '')));
+    // Privacy: record ONLY generic metadata (tool name, size, count) — NEVER filenames
+    recordActivity({
+      toolId: matched?.id ?? 'unknown',
+      toolName: matched?.name ?? 'PDF Tool',
+      status: 'success',
+      summary: `${formatBytes(result.size)} · ${summaryLabel}`,
+    });
+  }, [result.size, result.outputType, result.pageCount, result.fileCount, summaryLabel]);
+
   return (
-    <div className="rounded-lg border border-accent-200 bg-white p-5 sm:p-6">
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-lg border border-accent-200 bg-white p-5 sm:p-6"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-accent-200 bg-accent-50 text-accent-700">

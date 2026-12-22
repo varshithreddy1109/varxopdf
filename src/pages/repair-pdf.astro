@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { RepairPdfWorkspace } from '@/components/advanced/RepairPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'repair-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['pdf-validator', 'unlock-pdf', 'compress-pdf', 'pdf-metadata'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Drop a damaged PDF',
+    detail: 'Select a truncated, corrupted, or malformed PDF to run local structural diagnostics.',
+  },
+  {
+    title: 'Automatic multi-stage recovery',
+    detail: 'Attempts header trimming, strict and lenient pdf-lib rebuilds, page-by-page extraction, and PDF.js tolerant rendering fallback.',
+  },
+  {
+    title: 'Review report & download',
+    detail: 'Inspect detected issues, actions taken, and warnings—and download the rebuilt PDF only if readable pages were genuinely recovered.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Can every corrupted PDF be repaired?',
+    answer:
+      'No. If a file is empty, missing its %PDF- header completely, or has overwritten content streams, browser-local recovery cannot invent missing bytes. In those cases, Repair PDF reports the failure honestly instead of producing an empty fake PDF.',
+  },
+  {
+    question: 'What types of corruption can be fixed locally?',
+    answer:
+      'Common recoverable issues include unexpected leading junk bytes before %PDF-, missing or broken cross-reference (xref) tables, missing %%EOF markers, and isolated damaged page objects where other pages remain readable.',
+  },
+  {
+    question: 'What happens if pdf-lib fails to parse the structure?',
+    answer:
+      'If the file has a PDF header and is not encrypted, the tool falls back to PDF.js tolerant rendering to salvage visually readable pages as a clean image-based PDF, clearly warning about text/vector loss.',
+  },
+  {
+    question: 'Can encrypted PDFs be repaired?',
+    answer:
+      'Encrypted files must first be unlocked using your valid password in Unlock PDF before structural repair can run.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Repair PDF Online Free — Recover Corrupted or Malformed PDFs"
+  seoDescription="Attempt local browser-based recovery of damaged, truncated, or broken-xref PDFs with clear diagnostic reports and honest outcome verification."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <RepairPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Transparent diagnostics</h2>
+      <p class="mt-1">
+        Every recovery run separates detected issues, actions performed, warnings, and exact recovery method so you know what changed.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">No fake empty outputs</h2>
+      <p class="mt-1">
+        If zero readable pages can be salvaged, Varxo PDF clearly explains why instead of generating an unusable blank document.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

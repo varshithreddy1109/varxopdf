@@ -55,7 +55,7 @@ export function MobileMenu({ currentPath }: MobileMenuProps) {
               className="mb-3 flex w-full items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-sm text-slate-600 transition-colors hover:border-slate-300"
             >
               <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              <span>Search planned PDF tools…</span>
+              <span>Search all PDF tools…</span>
             </button>
 
             <ul className="divide-y divide-slate-100 border-y border-slate-100">
@@ -83,7 +83,7 @@ export function MobileMenu({ currentPath }: MobileMenuProps) {
 
             <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5 rounded border border-accent-200 bg-accent-50 px-2 py-1 font-medium text-accent-700">
-                v1.5 · 33 Live Tools
+                v1.8 · 40 Live Tools
               </span>
               <a
                 href={SITE_CONFIG.parentCompanyUrl}

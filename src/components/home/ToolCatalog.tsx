@@ -5,29 +5,52 @@ import {
   Info,
   Search,
   ShieldCheck,
+  Star,
   X,
 } from 'lucide-react';
 import { CATEGORY_MAP, TOOL_CATEGORIES } from '@/data/categories';
 import { PDF_TOOLS, getAvailableTools, getPopularTools, getToolCountsByCategory } from '@/data/tools';
 import { filterTools } from '@/features/search/filterTools';
+import { loadPreferences, subscribePreferences, toggleFavorite } from '@/lib/preferences';
 import { SITE_CONFIG } from '@/lib/seo/config';
 import type { PdfTool, ToolCategoryId } from '@/types';
 import { ToolIcon } from '@/components/ui/ToolIcon';
 
 export function ToolCatalog() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ToolCategoryId | 'all'>('all');
+  const [activeCategory, setActiveCategory] = useState<ToolCategoryId | 'all' | 'favorites'>('all');
   const [selectedTool, setSelectedTool] = useState<PdfTool | null>(null);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
   const dialogCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      const snap = loadPreferences();
+      setFavorites(snap.favorites);
+      setRecentIds(snap.recentTools.map((r) => r.toolId).slice(0, 6));
+    };
+    sync();
+    return subscribePreferences(sync);
+  }, []);
 
   const categoryCounts = useMemo(() => getToolCountsByCategory(), []);
   const popularTools = useMemo(() => getPopularTools(), []);
   const availableCount = useMemo(() => getAvailableTools().length, []);
   const plannedCount = PDF_TOOLS.length - availableCount;
+  const toolMap = useMemo(() => Object.fromEntries(PDF_TOOLS.map((t) => [t.id, t])), []);
 
-  const filteredTools = useMemo(
-    () => filterTools(PDF_TOOLS, query, activeCategory),
-    [query, activeCategory],
+  const filteredTools = useMemo(() => {
+    if (activeCategory === 'favorites') {
+      const favTools = favorites.map((id) => toolMap[id]).filter((t): t is PdfTool => Boolean(t));
+      return filterTools(favTools, query, 'all');
+    }
+    return filterTools(PDF_TOOLS, query, activeCategory);
+  }, [query, activeCategory, favorites, toolMap]);
+
+  const recentTools = useMemo(
+    () => recentIds.map((id) => toolMap[id]).filter((t): t is PdfTool => Boolean(t)),
+    [recentIds, toolMap],
   );
 
   const isFiltering = query.trim().length > 0 || activeCategory !== 'all';
@@ -69,12 +92,14 @@ export function ToolCatalog() {
                 PDF Tool Registry
               </h2>
               <p className="mt-1 max-w-2xl text-sm text-slate-600">
-                Search across {PDF_TOOLS.length} browser-based PDF tools in 6 categories — {availableCount} live now and {plannedCount} planned for upcoming phases.
+                {plannedCount === 0
+                  ? `Search across all ${PDF_TOOLS.length} live browser-based PDF tools in 6 categories — zero uploads required.`
+                  : `Search across ${PDF_TOOLS.length} browser-based PDF tools in 6 categories — ${availableCount} live now and ${plannedCount} planned for upcoming phases.`}
               </p>
             </div>
             <div className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-accent-200 bg-accent-50 px-2.5 py-1.5 text-xs font-medium text-accent-700 tabular-nums md:self-auto">
               <Clock className="h-3.5 w-3.5 text-accent-700" aria-hidden="true" />
-              <span>Phase 5 (v1.5): {availableCount} Live Tools</span>
+              <span>v1.8: {availableCount} Live Tools</span>
             </div>
           </div>
 
@@ -142,6 +167,28 @@ export function ToolCatalog() {
               </span>
             </button>
 
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'favorites'}
+              onClick={() => setActiveCategory('favorites')}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeCategory === 'favorites'
+                  ? 'border-amber-600 bg-amber-500 text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-navy-950'
+              }`}
+            >
+              <Star className={`h-3 w-3 ${activeCategory === 'favorites' ? 'fill-white' : 'text-amber-500'}`} aria-hidden="true" />
+              <span>Favorites</span>
+              <span
+                className={`font-mono text-[11px] tabular-nums ${
+                  activeCategory === 'favorites' ? 'text-amber-100' : 'text-slate-500'
+                }`}
+              >
+                {favorites.length}
+              </span>
+            </button>
+
             {TOOL_CATEGORIES.map((category) => {
               const isSelected = activeCategory === category.id;
               return (
@@ -170,13 +217,38 @@ export function ToolCatalog() {
             })}
           </div>
 
+          {/* Recently used quick bar (local storage only) */}
+          {recentTools.length > 0 && !isFiltering && (
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1 font-medium text-slate-500">
+                <Clock className="h-3 w-3" aria-hidden="true" /> Recent:
+              </span>
+              {recentTools.map((rt) => (
+                <a
+                  key={rt.id}
+                  href={rt.plannedRoute}
+                  className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-navy-950 transition-colors hover:border-accent-400 hover:text-accent-700"
+                >
+                  {rt.name}
+                </a>
+              ))}
+              <a href="/preferences/" className="ml-auto text-[11px] font-medium text-accent-700 hover:underline">
+                Manage saved →
+              </a>
+            </div>
+          )}
+
           {/* Live status row when filtering */}
           {isFiltering && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <p role="status" aria-live="polite" className="tabular-nums">
                 Showing <strong className="font-semibold text-navy-950">{filteredTools.length}</strong> of{' '}
-                {PDF_TOOLS.length} PDF tools
-                {activeCategory !== 'all' ? ` in ${CATEGORY_MAP[activeCategory].name}` : ''}
+                {activeCategory === 'favorites' ? favorites.length : PDF_TOOLS.length} PDF tools
+                {activeCategory === 'favorites'
+                  ? ' in Favorites'
+                  : activeCategory !== 'all'
+                    ? ` in ${CATEGORY_MAP[activeCategory].name}`
+                    : ''}
                 {query.trim() ? ` matching “${query.trim()}”` : ''}.
               </p>
               <button
@@ -195,23 +267,33 @@ export function ToolCatalog() {
               {filteredTools.length === 0 ? (
                 <div className="rounded-lg border border-slate-200 bg-white px-6 py-10 text-center">
                   <p className="text-sm font-semibold text-navy-950">
-                    No planned tools match your search.
+                    {activeCategory === 'favorites'
+                      ? 'No favorite tools saved yet.'
+                      : 'No PDF tools match your search.'}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Try broader keywords like “merge”, “image”, “text”, “encrypt”, or “pages”.
+                    {activeCategory === 'favorites'
+                      ? 'Click the star icon on any tool card to pin it here for quick access.'
+                      : 'Try broader keywords like “merge”, “image”, “text”, “encrypt”, or “pages”.'}
                   </p>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="mt-4 inline-flex items-center rounded-md border border-navy-950 bg-navy-950 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
                   >
-                    Show all {PDF_TOOLS.length} planned tools
+                    Show all {PDF_TOOLS.length} tools
                   </button>
                 </div>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredTools.map((tool) => (
-                    <ToolCard key={tool.id} tool={tool} onInspect={setSelectedTool} />
+                    <ToolCard
+                      key={tool.id}
+                      tool={tool}
+                      onInspect={setSelectedTool}
+                      isFav={favorites.includes(tool.id)}
+                      onToggleFav={(id) => toggleFavorite(id)}
+                    />
                   ))}
                 </div>
               )}
@@ -241,13 +323,22 @@ export function ToolCatalog() {
                 </p>
               </div>
               <span className="text-xs text-slate-500">
-                Live tools open directly in your browser · Planned tools show specs
+                {plannedCount === 0
+                  ? 'All tools open directly in your browser'
+                  : 'Live tools open directly in your browser · Planned tools show specs'}
               </span>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {popularTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} onInspect={setSelectedTool} featured />
+                <ToolCard
+                  key={tool.id}
+                  tool={tool}
+                  onInspect={setSelectedTool}
+                  featured
+                  isFav={favorites.includes(tool.id)}
+                  onToggleFav={(id) => toggleFavorite(id)}
+                />
               ))}
             </div>
           </section>
@@ -284,7 +375,7 @@ export function ToolCatalog() {
                         <ToolIcon name={category.icon} className="h-4.5 w-4.5" />
                       </span>
                       <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 tabular-nums">
-                        {categoryCounts[category.id] ?? 0} planned
+                        {categoryCounts[category.id] ?? 0} {plannedCount === 0 ? 'live' : 'tools'}
                       </span>
                     </div>
                     <h3 className="mt-4 text-sm font-semibold text-navy-950">
@@ -317,19 +408,23 @@ export function ToolCatalog() {
                   id="directory-heading"
                   className="text-xl font-bold tracking-tight text-navy-950 sm:text-2xl"
                 >
-                  Complete Planned Directory
+                  {plannedCount === 0 ? 'Complete Tool Directory' : 'Complete Planned Directory'}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Every tool listed below is tracked in our typed registry and awaits its client-side engine.
+                  {plannedCount === 0
+                    ? 'Every tool listed below runs locally in your browser with zero uploads.'
+                    : 'Every tool listed below is tracked in our typed registry and awaits its client-side engine.'}
                 </p>
               </div>
               <p className="font-mono text-xs text-slate-500 tabular-nums">
-                {availableCount} available · {plannedCount} planned
+                {plannedCount === 0
+                  ? `${availableCount} live browser tools`
+                  : `${availableCount} available · ${plannedCount} planned`}
               </p>
             </div>
 
             <div className="mt-8 space-y-10">
-              {TOOL_CATEGORIES.map((category) => {
+            {TOOL_CATEGORIES.map((category) => {
                 const tools = PDF_TOOLS.filter((tool) => tool.category === category.id);
                 return (
                   <div key={category.id} id={category.anchor}>
@@ -343,7 +438,14 @@ export function ToolCatalog() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                       {tools.map((tool) => (
-                        <ToolCard key={tool.id} tool={tool} onInspect={setSelectedTool} compact />
+                        <ToolCard
+                          key={tool.id}
+                          tool={tool}
+                          onInspect={setSelectedTool}
+                          compact
+                          isFav={favorites.includes(tool.id)}
+                          onToggleFav={(id) => toggleFavorite(id)}
+                        />
                       ))}
                     </div>
                   </div>
@@ -454,9 +556,11 @@ interface ToolCardProps {
   onInspect: (tool: PdfTool) => void;
   featured?: boolean;
   compact?: boolean;
+  isFav?: boolean;
+  onToggleFav?: (toolId: string) => void;
 }
 
-function ToolCard({ tool, onInspect, featured = false, compact = false }: ToolCardProps) {
+function ToolCard({ tool, onInspect, featured = false, compact = false, isFav = false, onToggleFav }: ToolCardProps) {
   const isAvailable = tool.status === 'available';
 
   const cardInner = (
@@ -472,16 +576,18 @@ function ToolCard({ tool, onInspect, featured = false, compact = false }: ToolCa
           <ToolIcon name={tool.icon} className={isAvailable || featured ? 'h-4.5 w-4.5' : 'h-4 w-4'} />
         </span>
 
-        {isAvailable ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-            Available
-          </span>
-        ) : (
-          <span className="inline-flex shrink-0 items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-            Planned · {tool.targetPhase}
-          </span>
-        )}
+        <div className={`flex shrink-0 items-center gap-1.5 ${onToggleFav ? 'pr-8' : ''}`}>
+          {isAvailable ? (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+              Available
+            </span>
+          ) : (
+            <span className="inline-flex shrink-0 items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              Planned · {tool.targetPhase}
+            </span>
+          )}
+        </div>
       </div>
 
       <h3 className={`mt-3 font-semibold text-navy-950 ${compact ? 'text-sm' : 'text-[15px]'}`}>
@@ -510,17 +616,39 @@ function ToolCard({ tool, onInspect, featured = false, compact = false }: ToolCa
       : 'border-slate-200 hover:border-accent-200 hover:bg-accent-50/25'
   } ${compact ? 'p-4' : 'p-4.5'}`;
 
+  const favButton = onToggleFav ? (
+    <button
+      type="button"
+      aria-label={isFav ? `Remove ${tool.name} from favorites` : `Save ${tool.name} to favorites`}
+      aria-pressed={isFav}
+      onClick={() => onToggleFav(tool.id)}
+      className={`absolute top-4 right-4 z-10 inline-flex h-6.5 w-6.5 items-center justify-center rounded border transition-colors ${
+        isFav
+          ? 'border-amber-300 bg-amber-50 text-amber-500 hover:bg-amber-100'
+          : 'border-slate-200 bg-white text-slate-400 hover:border-amber-300 hover:text-amber-500'
+      }`}
+    >
+      <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}`} aria-hidden="true" />
+    </button>
+  ) : null;
+
   if (isAvailable) {
     return (
-      <a href={tool.plannedRoute} className={sharedClass}>
-        {cardInner}
-      </a>
+      <div className="relative h-full">
+        <a href={tool.plannedRoute} className={sharedClass}>
+          {cardInner}
+        </a>
+        {favButton}
+      </div>
     );
   }
 
   return (
-    <button type="button" onClick={() => onInspect(tool)} className={sharedClass}>
-      {cardInner}
-    </button>
+    <div className="relative h-full">
+      <button type="button" onClick={() => onInspect(tool)} className={sharedClass}>
+        {cardInner}
+      </button>
+      {favButton}
+    </div>
   );
 }

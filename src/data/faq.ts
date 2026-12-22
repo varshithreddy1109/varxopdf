@@ -9,7 +9,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Are the PDF tools active right now?',
     answer:
-      'Yes. Thirty-three tools are live and run directly in your browser across Organize, Convert, Edit, Optimize, Security, and Compare—including editing overlays, cropping, resizing, shapes, signing, AcroForm filling, PDF comparison, and full document conversions. Remaining registry items stay clearly labeled as Planned.',
+      'Yes. All forty PDF tools in the catalog are live and run directly in your browser across Organize, Convert, Edit, Optimize, Security, and Advanced workflows—including local WebAssembly OCR, permanent raster redaction, repair, flattening, metadata inspection/removal, structural validation, and highlighting.',
   },
   {
     question: 'How will my files stay private?',

@@ -2,6 +2,7 @@
 import type { FaqItem, PdfTool } from '@/types';
 import { CATEGORY_MAP } from '@/data/categories';
 import ToolLayout from '@/layouts/ToolLayout.astro';
+import { ToolPageEnhancer } from '@/components/experience/ToolPageEnhancer';
 
 interface Props {
   tool: PdfTool;
@@ -40,11 +41,13 @@ const category = CATEGORY_MAP[tool.category];
     <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
       {tool.description}
     </p>
+    <ToolPageEnhancer client:idle toolId={tool.id} toolName={tool.name} />
   </header>
 
   <!-- Interactive Browser Workspace Slot -->
   <section
     aria-label={`${tool.name} workspace`}
+    data-workspace-root
     class="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-6"
   >
     <slot name="workspace" />

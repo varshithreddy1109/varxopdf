@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { FlattenPdfWorkspace } from '@/components/advanced/FlattenPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'flatten-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['fill-pdf-forms', 'sign-pdf', 'redact-pdf', 'protect-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Inspect your PDF',
+    detail: 'Drop a filled form or annotated PDF to count interactive AcroForm fields, annotations, and detect any legacy XFA structures.',
+  },
+  {
+    title: 'Choose flatten mode',
+    detail: 'Select vector AcroForm flattening (keeps selectable text crisp) with optional annotation handling, or Rasterize mode to bake everything visually.',
+  },
+  {
+    title: 'Verify & download',
+    detail: 'Check the post-flatten verification counts confirming zero remaining interactive form fields before saving.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'What is the difference between Vector flattening and Rasterize mode?',
+    answer:
+      'Vector flattening uses pdf-lib to bake AcroForm values (text boxes, checkboxes, radio buttons, dropdowns) permanently into vector page content—keeping text selectable and sharp. Rasterize mode converts entire pages (including visible comments/sticky notes) into static JPEG images, sacrificing selectable text.',
+  },
+  {
+    question: 'What happens with Adobe XFA forms?',
+    answer:
+      'If XFA data is detected, Flatten PDF warns you clearly because standard pdf-lib flattening only supports AcroForm fields. Rasterize mode can bake rendered XFA appearances when supported by your browser.',
+  },
+  {
+    question: 'Does Flatten PDF verify that fields are no longer editable?',
+    answer:
+      'Yes. The saved PDF is reopened locally to verify and display before/after interactive field and annotation counts.',
+  },
+  {
+    question: 'Is flattening the same as secure redaction?',
+    answer:
+      'No. Flattening locks form values into static layers for consistent printing, but does not permanently scrub underlying sensitive data. Use Redact PDF for irreversible removal.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Flatten PDF Online Free — Lock Forms & Annotations Locally"
+  seoDescription="Flatten interactive PDF AcroForm fields into static vector content or rasterize visible annotations directly in your browser with before/after verification."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <FlattenPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Vector-first AcroForm flattening</h2>
+      <p class="mt-1">
+        Locks text inputs, checkboxes, radio groups, and dropdown values without blurring fonts or destroying selectable text.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Optional raster bake for comments</h2>
+      <p class="mt-1">
+        When visible annotations or sticky notes must become static pixels, Rasterize mode renders the annotation layer cleanly into page images.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>

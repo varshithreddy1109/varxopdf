@@ -8,7 +8,8 @@ export function sanitizeSvgMarkup(raw: string): string {
     .replace(/<foreignObject\b[\s\S]*?<\/foreignObject>/gi, '')
     .replace(/\s+on[a-z]+\s*=\s*"[^"]*"/gi, '')
     .replace(/\s+on[a-z]+\s*=\s*'[^']*'/gi, '')
-    .replace(/(href|xlink:href)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1=$2#$2');
+    .replace(/\s+on[a-z]+\s*=\s*[^\s>]+/gi, '')
+    .replace(/(href|xlink:href)\s*=\s*(["'])\s*(?:(?:javascript|vbscript)\s*:|data\s*:\s*text\/html)[^"']*\2/gi, '$1=$2#$2');
 }
 
 export function extractSvgDimensions(svgText: string): { width: number; height: number } {

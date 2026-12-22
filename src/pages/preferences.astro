@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PreferencesWorkspace } from '@/components/experience/PreferencesWorkspace';
+---
+
+<BaseLayout
+  title="Saved Favorites, History & Settings — Varxo PDF"
+  description="Manage favorite PDF tools, recently used shortcuts, optional local processing activity, privacy settings, and keyboard shortcuts. Everything stays in your browser."
+  canonicalPath="/preferences/"
+>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-500">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-navy-950">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-navy-950">Saved &amp; Preferences</li>
+      </ol>
+    </nav>
+
+    <header class="mb-8 max-w-2xl">
+      <p class="text-xs font-semibold tracking-wider text-accent-700 uppercase">
+        Local Browser Storage
+      </p>
+      <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        Favorites, History &amp; Settings
+      </h1>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        Personalize your workflow with zero accounts. Favorites, recent tool shortcuts, and optional activity logs are stored strictly inside your browser and never leave your device.
+      </p>
+    </header>
+
+    <PreferencesWorkspace client:load />
+  </div>
+</BaseLayout>

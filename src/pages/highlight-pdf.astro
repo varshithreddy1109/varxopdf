@@ -1,0 +1,74 @@
+---
+import ToolPageTemplate from '@/components/tool/ToolPageTemplate.astro';
+import { HighlightPdfWorkspace } from '@/components/advanced/HighlightPdfWorkspace';
+import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import type { FaqItem } from '@/types';
+
+const tool = PDF_TOOLS.find((item) => item.id === 'highlight-pdf')!;
+const relatedTools = getAvailableTools().filter((item) =>
+  ['edit-pdf', 'add-shapes-to-pdf', 'watermark-pdf', 'sign-pdf'].includes(item.id),
+);
+
+const steps = [
+  {
+    title: 'Open your PDF locally',
+    detail: 'Load a document to render interactive page previews and detect selectable text span positions.',
+  },
+  {
+    title: 'Highlight text or custom areas',
+    detail: 'Switch between Draw area (drag rectangles) and Click text (highlight detected PDF.js spans) with custom color and opacity.',
+  },
+  {
+    title: 'Export highlighted PDF',
+    detail: 'Save translucent highlights cleanly onto the page layer using the shared Edit PDF highlighting engine.',
+  },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Does Highlight PDF use a separate duplicate engine?',
+    answer:
+      'No. It directly reuses Varxo PDF’s shared editPdfOverlaysBytes highlighting engine from Edit PDF, paired with PDF.js text-span detection for rapid line/phrase highlighting.',
+  },
+  {
+    question: 'Are highlights saved as visual overlays or popup comment annotations?',
+    answer:
+      'They are written as translucent vector rectangles layered onto the PDF content stream so underlying text stays crisp and selectable, and highlights render identically across every PDF viewer and printer.',
+  },
+  {
+    question: 'Can I highlight scanned image-only PDFs?',
+    answer:
+      'Yes. Use Draw area mode to drag custom translucent bands over scanned pages, or run OCR PDF first if you want searchable text.',
+  },
+  {
+    question: 'Can I undo or remove highlights before exporting?',
+    answer:
+      'Yes. Undo the latest highlight or remove any individual highlight from the sidebar list across all pages before saving.',
+  },
+];
+---
+
+<ToolPageTemplate
+  tool={tool}
+  seoTitle="Highlight PDF Online Free — Mark Text & Regions in Browser"
+  seoDescription="Highlight PDF text lines or custom areas with color-coded translucent markers directly in your browser. Zero uploads, preserves selectable text."
+  steps={steps}
+  faq={faq}
+  relatedTools={relatedTools}
+>
+  <HighlightPdfWorkspace slot="workspace" client:load />
+  <section slot="details" class="mt-8 grid gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2">
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Two fast highlighting modes</h2>
+      <p class="mt-1">
+        Click detected PDF.js text spans directly for neat line highlights, or drag custom rectangular bands over scans, tables, and diagrams.
+      </p>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-4">
+      <h2 class="text-sm font-semibold text-navy-950">Consistent rendering everywhere</h2>
+      <p class="mt-1">
+        Color-coded translucent vector overlays look identical in Chrome, Safari, Adobe Acrobat, and printouts without changing source text.
+      </p>
+    </div>
+  </section>
+</ToolPageTemplate>
