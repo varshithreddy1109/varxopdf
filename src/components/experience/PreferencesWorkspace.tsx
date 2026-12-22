@@ -4,17 +4,20 @@ import {
   CheckCircle2,
   Clock,
   Keyboard,
+  Palette,
   ShieldCheck,
   Star,
   Trash2,
 } from 'lucide-react';
 import { PDF_TOOLS } from '@/data/tools';
 import { CATEGORY_MAP } from '@/data/categories';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import {
   clearActivityLog,
   clearAllLocalData,
   clearFavorites,
   clearRecentTools,
+  clearThemePreference,
   loadPreferences,
   removeFavorite,
   subscribePreferences,
@@ -94,6 +97,22 @@ export function PreferencesWorkspace() {
           </span>
         </div>
       )}
+
+      {/* Appearance */}
+      <section aria-labelledby="appearance-heading" className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2">
+            <Palette className="h-4 w-4 text-accent-700" aria-hidden="true" />
+            <h2 id="appearance-heading" className="text-base font-bold text-navy-950">
+              Appearance
+            </h2>
+          </div>
+          <ThemeToggle />
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-slate-600">
+          Choose Light, Dark, or System mode. System automatically follows your operating system&apos;s appearance setting. Only your theme preference is stored locally in this browser.
+        </p>
+      </section>
 
       {/* Favorites */}
       <section aria-labelledby="favorites-heading" className="rounded-xl border border-slate-200 bg-white p-5">
@@ -325,7 +344,8 @@ export function PreferencesWorkspace() {
               type="button"
               onClick={() => {
                 clearAllLocalData();
-                announce('All local preferences, favorites, and history cleared.');
+                clearThemePreference();
+                announce('All local preferences, theme, favorites, and history cleared.');
               }}
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-red-300 bg-white px-3.5 text-xs font-semibold text-red-700 hover:bg-red-50"
             >

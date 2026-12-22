@@ -18,4 +18,7 @@ const faq = [
 ---
 <ToolPageTemplate tool={tool} seoTitle="Word to PDF (.docx) Converter Free — Private Local Export" seoDescription="Convert Word (.docx) documents with headings, tables, and images to selectable-text PDFs locally in your browser. Zero uploads, clean print preview." steps={steps} faq={faq} relatedTools={relatedTools}>
   <WordToPdfWorkspace slot="workspace" client:load />
+  <div slot="details" class="mt-6 rounded-lg border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+    <strong class="text-navy-950">Conversion note:</strong> Complex Word layouts, custom fonts, charts, floating text boxes, and advanced formatting may not be preserved identically in browser-based conversion. Large files may require more browser memory—starting under 50–100 MB is recommended.
+  </div>
 </ToolPageTemplate>

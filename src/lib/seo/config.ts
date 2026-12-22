@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   canonicalOrigin: 'https://varxopdf.netlify.app',
   locale: 'en_US',
   defaultDescription:
-    'Free, privacy-first, browser-based PDF toolkit by Varxo Solutions. No accounts, no uploads, and zero tracking. Explore the Phase 1 foundation and tool suite.',
+    'Free, browser-based PDF toolkit by Varxo Solutions with 40 local tools. Merge, split, compress, convert, edit, sign, OCR, and redact PDFs with no uploads or accounts.',
   defaultOgImagePath: '/images/og-varxo-pdf.png',
   defaultOgImageAlt: 'Varxo PDF — Free, browser-based PDF toolkit by Varxo Solutions',
   themeColor: '#0B1526',

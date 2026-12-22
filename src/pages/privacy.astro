@@ -26,9 +26,9 @@ const commitments = [
       'Typography uses crisp native system fonts and brand graphics are served directly from this origin, eliminating unnecessary third-party IP requests.',
   },
   {
-    title: 'Honest Phase 1 scope',
+    title: 'Local preferences only',
     detail:
-      'Only the local file-header signature preview is active in Phase 1. Future PDF conversion, editing, compression, and OCR engines are engineered to run client-side when introduced.',
+      'Your Favorites, recent tools, and preferences are stored locally in your browser. They are not uploaded to Varxo PDF and can be cleared anytime from Favorites & Settings.',
   },
 ];
 ---
@@ -72,13 +72,13 @@ const commitments = [
 
     <section aria-labelledby="preview-behavior-heading" class="mt-10 border-t border-slate-200 pt-8">
       <h2 id="preview-behavior-heading" class="text-lg font-bold text-navy-950">
-        What happens when you drop a file in Phase 1
+        How Quick Start &amp; local processing work
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        The homepage dropzone preview demonstrates local file handling using the browser’s built-in <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">File.slice(0, 12).arrayBuffer()</code> API. It reads only the first 12 bytes to check for a standard <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">%PDF-</code> header and displays file name, size, and modified date.
+        When you drop a PDF into the homepage Quick Start box, Varxo PDF checks the first 12 bytes locally for a standard <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">%PDF-</code> header. Choosing a quick action passes the file ephemerally through same-origin IndexedDB and deletes it immediately after loading inside the destination tool.
       </p>
       <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        No network request is triggered during inspection. Refreshing or closing the tab immediately discards the in-memory reference.
+        All 40 tools process documents inside browser memory using JavaScript, PDF.js, pdf-lib, and local WebAssembly OCR assets. Note that local processing is distinct from full offline support: pages require an internet connection to load initially because no Service Worker offline cache is currently installed.
       </p>
     </section>
 

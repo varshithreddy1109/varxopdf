@@ -60,14 +60,14 @@ export const PDF_TOOLS: PdfTool[] = [
   },
   {
     id: 'organize-pages',
-    name: 'Organize PDF',
+    name: 'Rearrange PDF',
     shortDescription: 'Reorder page thumbnails or delete unwanted pages.',
     description:
       'Visually drag and rearrange page order, multi-select pages, and delete unwanted sheets before exporting a clean PDF locally.',
     category: 'organize',
     icon: 'reorder',
     plannedRoute: '/organize-pdf/',
-    keywords: ['organize', 'reorder', 'rearrange', 'rearrange pages', 'delete', 'delete pages', 'remove', 'sort', 'pages', 'thumbnails'],
+    keywords: ['organize', 'organize pdf', 'reorder', 'rearrange', 'rearrange pdf', 'rearrange pages', 'delete', 'delete pages', 'remove', 'sort', 'pages', 'thumbnails'],
     status: 'available',
     targetPhase: 'Phase 2',
     popular: true,
@@ -170,9 +170,9 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     id: 'pdf-to-html',
     name: 'PDF to HTML',
-    shortDescription: 'Convert PDFs into semantic, sanitized HTML markup.',
+    shortDescription: 'Convert PDFs into clean HTML output.',
     description:
-      'Reconstruct headings, paragraphs, tables, and page sections into clean, escaped HTML with a sandboxed live preview and source download.',
+      'Turn headings, paragraphs, tables, and page sections into clean HTML with a live preview and source download.',
     category: 'convert',
     icon: 'file-code',
     plannedRoute: '/pdf-to-html/',
@@ -260,7 +260,7 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     id: 'html-to-pdf',
     name: 'HTML to PDF',
-    shortDescription: 'Print sanitized HTML markup or files to vector PDF.',
+    shortDescription: 'Convert HTML files or code into a clean PDF.',
     description:
       'Paste HTML or upload a local .html file, configure paper size, orientation, and margins, and save crisp selectable-text PDFs via your browser.',
     category: 'convert',
@@ -556,9 +556,9 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     id: 'redact-pdf',
     name: 'Redact PDF',
-    shortDescription: 'Permanently scrub sensitive regions via raster reconstruction.',
+    shortDescription: 'Permanently black out sensitive information.',
     description:
-      'Mark confidential regions and rebuild a clean pixel-only PDF with original text streams, fonts, annotations, forms, metadata, and attachments removed.',
+      'Mark confidential regions and permanently black out sensitive information by rebuilding pages as clean images with original text streams removed.',
     category: 'security',
     icon: 'eye-off',
     plannedRoute: '/redact-pdf/',

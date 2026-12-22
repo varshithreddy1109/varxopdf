@@ -187,7 +187,7 @@ export function RedactPdfWorkspace() {
         size: blob.size,
         outputType: 'pdf',
         pageCount: ver.pageCount,
-        note: `Permanently redacted ${regions.length} ${regions.length === 1 ? 'region' : 'regions'} via clean raster reconstruction.`,
+        note: `Permanently blacked out ${regions.length} ${regions.length === 1 ? 'region' : 'regions'} with original text streams removed.`,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Redaction failed.');

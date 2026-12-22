@@ -184,7 +184,7 @@ export function OcrPdfWorkspace() {
       {error && <ErrorAlert message={error} onDismiss={() => setError(null)} />}
 
       <div className="rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs leading-relaxed text-navy-900">
-        <strong>100% local OCR:</strong> Tesseract.js WebAssembly and English traineddata (~3 MB) are served directly from this site. Your scanned documents are never sent to any external API or CDN. Accuracy depends on scan DPI, contrast, skew/rotation, and layout.
+        <strong>Local OCR:</strong> Tesseract.js WebAssembly and English language data (~3 MB) load directly from this site with zero uploads. Accuracy depends on scan DPI, contrast, rotation, and layout. Large PDFs may require more browser memory—for smoother processing, we recommend starting with files under 50–100 MB.
       </div>
 
       {!sourceFile ? (

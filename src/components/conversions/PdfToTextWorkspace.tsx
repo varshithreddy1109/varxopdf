@@ -140,7 +140,11 @@ export function PdfToTextWorkspace() {
             <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
               <p>
-                No selectable text was found in this PDF. It appears to contain scanned images—optical character recognition (OCR) is planned for a future phase.
+                No selectable text was found in this PDF. It appears to contain scanned images—try{' '}
+                <a href="/ocr-pdf/" className="font-semibold underline hover:text-amber-950">
+                  OCR PDF
+                </a>{' '}
+                to recognize text locally in your browser.
               </p>
             </div>
           ) : (

@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/home/HeroSection.astro';
 import { ToolCatalog } from '@/components/home/ToolCatalog';
 import PrivacyArchitectureSection from '@/components/home/PrivacyArchitectureSection.astro';
-import WhyVarxoSection from '@/components/home/WhyVarxoSection.astro';
 import FaqSection from '@/components/home/FaqSection.astro';
 import { HOME_FAQ } from '@/data/faq';
 import {
@@ -31,6 +30,5 @@ const structuredData = [
   <HeroSection />
   <ToolCatalog client:load />
   <PrivacyArchitectureSection />
-  <WhyVarxoSection />
   <FaqSection />
 </BaseLayout>

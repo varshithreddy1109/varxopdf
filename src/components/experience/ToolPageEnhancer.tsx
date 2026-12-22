@@ -131,7 +131,7 @@ export function ToolPageEnhancer({ toolId, toolName }: ToolPageEnhancerProps) {
             className={`h-3.5 w-3.5 ${favorited ? 'fill-amber-400 text-amber-600' : 'text-slate-500'}`}
             aria-hidden="true"
           />
-          <span>{favorited ? 'Favorited' : 'Save tool'}</span>
+          <span>{favorited ? 'Favorited' : 'Favorite'}</span>
         </button>
 
         <button

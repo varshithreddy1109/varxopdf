@@ -1,31 +1,37 @@
 import { useRef, useState } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   CheckCircle2,
   FileUp,
   Lock,
   RotateCcw,
   ShieldCheck,
 } from 'lucide-react';
-import { formatBytes, formatShortDate } from '@/lib/utils';
+import { saveHandoffFile } from '@/lib/pdf/handoff';
+import { formatBytes } from '@/lib/utils';
 
 interface InspectedFile {
+  file: File;
   name: string;
   size: number;
-  lastModified: number;
   mimeType: string;
   isValidPdfSignature: boolean;
   pdfVersion: string | null;
 }
 
-const PLANNED_QUICK_ACTIONS = ['Merge', 'Split', 'Compress', 'Rotate', 'Protect'];
+const QUICK_ROUTES = [
+  { label: 'Compress PDF', href: '/compress-pdf/' },
+  { label: 'Merge PDF', href: '/merge-pdf/' },
+  { label: 'Split PDF', href: '/split-pdf/' },
+  { label: 'Sign PDF', href: '/sign-pdf/' },
+] as const;
 
 async function inspectLocalFile(file: File): Promise<InspectedFile> {
   let isValidPdfSignature = false;
   let pdfVersion: string | null = null;
 
   try {
-    // Read only the first 12 bytes locally in browser memory — zero upload.
     const buffer = await file.slice(0, 12).arrayBuffer();
     const header = new TextDecoder('ascii').decode(new Uint8Array(buffer));
     if (header.startsWith('%PDF-')) {
@@ -39,9 +45,9 @@ async function inspectLocalFile(file: File): Promise<InspectedFile> {
   }
 
   return {
+    file,
     name: file.name,
     size: file.size,
-    lastModified: file.lastModified,
     mimeType: file.type || 'Unknown',
     isValidPdfSignature,
     pdfVersion,
@@ -53,9 +59,12 @@ export function DropzonePreview() {
   const [isDragging, setIsDragging] = useState(false);
   const [inspected, setInspected] = useState<InspectedFile | null>(null);
   const [isInspecting, setIsInspecting] = useState(false);
+  const [routingError, setRoutingError] = useState<string | null>(null);
+  const [routingHref, setRoutingHref] = useState<string | null>(null);
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
+    setRoutingError(null);
     setIsInspecting(true);
     const result = await inspectLocalFile(file);
     setInspected(result);
@@ -69,8 +78,23 @@ export function DropzonePreview() {
     void handleFile(file);
   };
 
+  const handleQuickAction = async (href: string) => {
+    if (!inspected || !inspected.isValidPdfSignature) return;
+    setRoutingError(null);
+    setRoutingHref(href);
+    const ok = await saveHandoffFile(inspected.file);
+    if (!ok) {
+      setRoutingHref(null);
+      setRoutingError('Your browser blocked temporary local file handoff. Open the tool directly and select your file there.');
+      return;
+    }
+    window.location.href = href;
+  };
+
   const handleReset = () => {
     setInspected(null);
+    setRoutingError(null);
+    setRoutingHref(null);
     if (inputRef.current) {
       inputRef.current.value = '';
     }
@@ -84,11 +108,11 @@ export function DropzonePreview() {
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <span className="text-xs font-semibold tracking-wide text-navy-950 uppercase">
-            Local Dropzone Preview
+            Quick Start
           </span>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
-          0 bytes uploaded
+          Processed locally
         </span>
       </div>
 
@@ -96,7 +120,7 @@ export function DropzonePreview() {
         <div
           role="button"
           tabIndex={0}
-          aria-label="Select or drop a PDF file to test local browser inspection"
+          aria-label="Drop or select a PDF file to choose a tool"
           onClick={() => inputRef.current?.click()}
           onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -128,34 +152,35 @@ export function DropzonePreview() {
 
           <p className="text-sm font-semibold text-navy-950">
             {isInspecting
-              ? 'Inspecting file header locally…'
+              ? 'Checking file locally…'
               : isDragging
-                ? 'Release to inspect locally'
-                : 'Drop a PDF here to test local inspection'}
+                ? 'Release to open options'
+                : 'Drop a PDF to get started'}
           </p>
           <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-600">
-            Verifies your file header in browser memory only. Editing and conversion tools arrive in Phase 2.
+            Select a PDF to jump straight into Compress, Merge, Split, or Sign—with your file ready inside your browser.
           </p>
 
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-navy-900 bg-navy-950 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800">
-            Choose a local file
+            Choose a PDF
           </span>
 
           <input
             ref={inputRef}
             type="file"
             accept=".pdf,application/pdf"
+            aria-label="Choose a local PDF file"
             className="sr-only"
             onChange={(event) => void handleFile(event.target.files?.[0])}
           />
         </div>
       ) : (
-        <div className="min-h-[212px] rounded-md border border-slate-200 bg-slate-50 p-4">
+        <div className="min-h-[212px] rounded-md border border-slate-200 bg-slate-50 p-4" role="status" aria-live="polite">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-2.5">
               {inspected.isValidPdfSignature ? (
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-accent-700"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
               ) : (
@@ -171,10 +196,10 @@ export function DropzonePreview() {
                 >
                   {inspected.name}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-600">
+                <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
                   {inspected.isValidPdfSignature
-                    ? `Valid PDF signature detected${inspected.pdfVersion ? ` (PDF ${inspected.pdfVersion})` : ''}`
-                    : 'No %PDF- header detected at start of file'}
+                    ? `${formatBytes(inspected.size)}${inspected.pdfVersion ? ` · PDF ${inspected.pdfVersion}` : ''} · Ready locally`
+                    : 'Not a valid PDF file (missing %PDF- header).'}
                 </p>
               </div>
             </div>
@@ -189,47 +214,48 @@ export function DropzonePreview() {
             </button>
           </div>
 
-          <dl className="mt-4 grid grid-cols-2 gap-2 rounded-md border border-slate-200 bg-white p-3 text-xs sm:grid-cols-3">
-            <div>
-              <dt className="text-slate-500">File size</dt>
-              <dd className="mt-0.5 font-mono font-medium text-navy-950 tabular-nums">
-                {formatBytes(inspected.size)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-slate-500">Modified</dt>
-              <dd className="mt-0.5 font-medium text-navy-950 tabular-nums">
-                {formatShortDate(inspected.lastModified)}
-              </dd>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="text-slate-500">Network sent</dt>
-              <dd className="mt-0.5 font-mono font-semibold text-accent-700">0 B (local)</dd>
-            </div>
-          </dl>
-
-          <div className="mt-3.5 border-t border-slate-200 pt-3">
-            <p className="text-[11px] font-medium text-slate-600">
-              Planned browser actions for Phase 2+:
+          {routingError && (
+            <p role="alert" className="mt-3 rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-800">
+              {routingError}
             </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {PLANNED_QUICK_ACTIONS.map((action) => (
-                <span
-                  key={action}
-                  className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500"
-                >
-                  {action}
-                </span>
-              ))}
+          )}
+
+          {inspected.isValidPdfSignature ? (
+            <div className="mt-4 border-t border-slate-200 pt-3">
+              <p className="text-xs font-semibold text-navy-950">
+                Open this file in:
+              </p>
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
+                {QUICK_ROUTES.map((action) => (
+                  <button
+                    key={action.href}
+                    type="button"
+                    disabled={routingHref !== null}
+                    onClick={() => void handleQuickAction(action.href)}
+                    className="inline-flex items-center justify-between gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-navy-950 transition-colors hover:border-accent-500 hover:bg-accent-50 hover:text-accent-700 disabled:opacity-60"
+                  >
+                    <span>{routingHref === action.href ? 'Opening…' : action.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-600">
+              Choose a standard PDF file to route it directly into a tool, or browse{' '}
+              <a href="#tools" className="font-semibold text-accent-700 hover:underline">
+                all 40 tools
+              </a>{' '}
+              for image, Office, and text conversion options.
+            </div>
+          )}
         </div>
       )}
 
       <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-600">
         <Lock className="h-3.5 w-3.5 shrink-0 text-navy-800" aria-hidden="true" />
         <span>
-          Your files stay on your device. Only the first 12 bytes are read locally for signature preview.
+          Files stay on your device. Handed off temporarily in your browser—never uploaded or saved to storage.
         </span>
       </div>
     </div>

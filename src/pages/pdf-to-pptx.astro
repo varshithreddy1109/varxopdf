@@ -18,4 +18,7 @@ const faq = [
 ---
 <ToolPageTemplate tool={tool} seoTitle="PDF to PowerPoint (.pptx) Free — Convert Slides Privately" seoDescription="Convert PDF pages into real PowerPoint PPTX presentations directly in your browser. Preserves page layout visually with extracted text in speaker notes." steps={steps} faq={faq} relatedTools={relatedTools}>
   <PdfToPptxWorkspace slot="workspace" client:load />
+  <div slot="details" class="mt-6 rounded-lg border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+    <strong class="text-navy-950">Conversion note:</strong> Exports each PDF page as a visual slide matching original aspect ratio, with extracted text placed in speaker notes. Animations, charts, and vector slide objects are not reconstructed as editable PowerPoint shapes.
+  </div>
 </ToolPageTemplate>

@@ -18,4 +18,7 @@ const faq = [
 ---
 <ToolPageTemplate tool={tool} seoTitle="PDF to Excel (.xlsx) Converter Free — Extract Tables Locally" seoDescription="Extract rows and columns from PDF documents into real XLSX Excel workbooks directly in your browser. Supports multi-sheet output and zero uploads." steps={steps} faq={faq} relatedTools={relatedTools}>
   <PdfToExcelWorkspace slot="workspace" client:load />
+  <div slot="details" class="mt-6 rounded-lg border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600">
+    <strong class="text-navy-950">Conversion note:</strong> Extracts detected rows and columns into real XLSX sheets. Complex nested tables, charts, and scanned PDFs may require manual review or <a href="/ocr-pdf/" class="font-semibold text-accent-700 hover:underline">OCR PDF</a> first.
+  </div>
 </ToolPageTemplate>

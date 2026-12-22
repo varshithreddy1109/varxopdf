@@ -3,7 +3,7 @@ import type { ToolCategory } from '@/types';
 export const TOOL_CATEGORIES: ToolCategory[] = [
   {
     id: 'organize',
-    name: 'Organize PDF',
+    name: 'Organize',
     shortName: 'Organize',
     description: 'Combine, split, rotate, and rearrange PDF pages directly in your browser.',
     icon: 'layers',
@@ -11,7 +11,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'convert',
-    name: 'Convert PDF',
+    name: 'Convert',
     shortName: 'Convert',
     description: 'Transform PDF documents to and from common office and image formats locally.',
     icon: 'file-text',
@@ -19,7 +19,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'edit',
-    name: 'Edit PDF',
+    name: 'Edit',
     shortName: 'Edit',
     description: 'Annotate, number, watermark, and update page content without desktop software.',
     icon: 'edit',
@@ -27,7 +27,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'optimize',
-    name: 'Optimize PDF',
+    name: 'Optimize',
     shortName: 'Optimize',
     description: 'Shrink file sizes, crop margins, flatten layers, and repair damaged structures.',
     icon: 'minimize',
@@ -35,7 +35,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'security',
-    name: 'PDF Security',
+    name: 'Security',
     shortName: 'Security',
     description: 'Encrypt, unlock, sign, and redact sensitive content without leaving your device.',
     icon: 'lock',
@@ -43,9 +43,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'advanced',
-    name: 'Advanced PDF Tools',
+    name: 'Advanced',
     shortName: 'Advanced',
-    description: 'Run OCR text extraction, compare revisions, inspect metadata, and check standards.',
+    description: 'Run OCR text extraction, compare revisions, inspect metadata, and check structure.',
     icon: 'scan-text',
     anchor: 'category-advanced',
   },

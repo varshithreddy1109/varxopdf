@@ -4,22 +4,37 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Is Varxo PDF free to use?',
     answer:
-      'Yes. Varxo PDF is being built as a completely free, browser-based PDF toolkit with no subscriptions, usage paywalls, or mandatory user accounts.',
+      'Yes. Varxo PDF is a free, browser-based PDF toolkit with all 40 tools active—no subscriptions, usage paywalls, or mandatory accounts.',
   },
   {
-    question: 'Are the PDF tools active right now?',
+    question: 'How do my files stay private?',
     answer:
-      'Yes. All forty PDF tools in the catalog are live and run directly in your browser across Organize, Convert, Edit, Optimize, Security, and Advanced workflows—including local WebAssembly OCR, permanent raster redaction, repair, flattening, metadata inspection/removal, structural validation, and highlighting.',
+      'Varxo PDF runs with zero backend servers and zero file-upload endpoints. Every tool processes documents directly inside your browser using JavaScript, PDF.js, pdf-lib, WebAssembly OCR, and Web Workers.',
   },
   {
-    question: 'How will my files stay private?',
+    question: 'Does Varxo PDF work offline?',
     answer:
-      'Varxo PDF is architected with zero backend and zero file-upload endpoints. Every tool runs locally in your browser using client-side JavaScript, PDF.js, pdf-lib, and Web Workers so your files stay on your device.',
+      'Not completely. Pages and tool assets require an internet connection to load initially because no Service Worker offline cache is currently installed. Once a tool loads, document processing itself runs locally in your browser without uploading files.',
   },
   {
-    question: 'Does the drag-and-drop preview upload my file?',
+    question: 'Does the homepage Quick Start dropzone upload my file?',
     answer:
-      'No. Dropping or selecting a file in the preview reads only local file metadata and the first 12 bytes of the file header inside your browser to confirm whether it is a valid PDF signature. Zero bytes are transmitted over the network.',
+      'No. Selecting a PDF checks only the %PDF- file header locally and shows filename and size. When you pick a quick action, the file is passed ephemerally through same-origin browser IndexedDB, deleted immediately after opening in the destination tool, and never sent over the network.',
+  },
+  {
+    question: 'What are the limits for XFA forms, encrypted PDFs, and DRM?',
+    answer:
+      'Some dynamic Adobe XFA forms are not fully supported by browser-based engines. Password-protected PDFs require the correct password in Unlock PDF before editing. Varxo PDF does not bypass passwords, permissions, or DRM protections.',
+  },
+  {
+    question: 'Is there a file-size limit?',
+    answer:
+      'Varxo PDF does not enforce artificial usage caps, but large PDFs require more browser memory. For smoother processing—especially for OCR, redaction, or conversion—we recommend starting with files under 50–100 MB.',
+  },
+  {
+    question: 'Where are Favorites, recent tools, and preferences stored?',
+    answer:
+      'Your Favorites, recent tools, and preferences are stored locally in your browser. They are not uploaded to Varxo PDF, and you can clear them anytime from the Favorites & Settings page.',
   },
   {
     question: 'Does Varxo PDF use analytics or tracking scripts?',

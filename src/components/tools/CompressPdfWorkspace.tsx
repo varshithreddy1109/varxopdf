@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Minimize2, RotateCcw } from 'lucide-react';
+import { consumeHandoffFile } from '@/lib/pdf/handoff';
 import {
   bytesToPdfBlob,
   compressPdfByRasterizing,
@@ -55,6 +56,16 @@ export function CompressPdfWorkspace() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState<ProcessingProgress | null>(null);
   const [result, setResult] = useState<ProcessingResult | null>(null);
+  const handoffCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (handoffCheckedRef.current) return;
+    handoffCheckedRef.current = true;
+    void consumeHandoffFile().then((file) => {
+      if (file) void handleFile([file]);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFile = async (files: File[]) => {
     const file = files[0];

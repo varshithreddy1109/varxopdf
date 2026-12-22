@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { consumeHandoffFile } from '@/lib/pdf/handoff';
 import {
   ArrowDown,
   ArrowUp,
@@ -41,6 +42,16 @@ export function MergePdfWorkspace() {
   const [result, setResult] = useState<ProcessingResult | null>(null);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+  const handoffCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (handoffCheckedRef.current) return;
+    handoffCheckedRef.current = true;
+    void consumeHandoffFile().then((file) => {
+      if (file) void addFiles([file]);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalPages = items.reduce((sum, item) => sum + item.pageCount, 0);
   const totalBytes = items.reduce((sum, item) => sum + item.size, 0);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, RotateCcw, Scissors } from 'lucide-react';
+import { consumeHandoffFile } from '@/lib/pdf/handoff';
 import {
   bytesToPdfBlob,
   bytesToZipBlob,
@@ -41,6 +42,16 @@ export function SplitPdfWorkspace() {
 
   const abortRef = useRef<AbortController | null>(null);
   const thumbUrlsRef = useRef<string[]>([]);
+  const handoffCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (handoffCheckedRef.current) return;
+    handoffCheckedRef.current = true;
+    void consumeHandoffFile().then((file) => {
+      if (file) void handleFile([file]);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const cleanupThumbs = () => {
     abortRef.current?.abort();

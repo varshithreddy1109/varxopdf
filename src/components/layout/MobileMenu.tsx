@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Search, X, ExternalLink } from 'lucide-react';
 import { PRIMARY_NAV_LINKS } from '@/features/navigation/navLinks';
 import { SITE_CONFIG } from '@/lib/seo/config';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 interface MobileMenuProps {
   currentPath: string;
@@ -81,9 +82,16 @@ export function MobileMenu({ currentPath }: MobileMenuProps) {
               })}
             </ul>
 
-            <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
+            <div className="mt-3 border-t border-slate-100 pt-3">
+              <p className="mb-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                Appearance
+              </p>
+              <ThemeToggle fullWidth />
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5 rounded border border-accent-200 bg-accent-50 px-2 py-1 font-medium text-accent-700">
-                v1.8 · 40 Live Tools
+                v2.0.0 · 40 Live Tools
               </span>
               <a
                 href={SITE_CONFIG.parentCompanyUrl}

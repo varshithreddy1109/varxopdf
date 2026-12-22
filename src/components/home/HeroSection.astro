@@ -1,6 +1,6 @@
 ---
 import { DropzonePreview } from './DropzonePreview';
-import { PDF_TOOLS, getAvailableTools } from '@/data/tools';
+import { getAvailableTools } from '@/data/tools';
 import { TOOL_CATEGORIES } from '@/data/categories';
 
 const liveCount = getAvailableTools().length;
@@ -11,45 +11,39 @@ const liveCount = getAvailableTools().length;
     <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Left Column: Product Positioning -->
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-navy-900">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent-600" aria-hidden="true"></span>
-          <span>Free · No Accounts · Browser-Based Architecture</span>
-        </div>
-
-        <h1 class="mt-4 text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl lg:leading-[1.12]">
-          Private PDF tools built to run directly in your browser.
+        <h1 class="text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl lg:leading-[1.12]">
+          Free, private PDF tools that run directly in your browser.
         </h1>
 
         <p class="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          Varxo PDF is a free alternative to upload-heavy PDF platforms—built by Varxo Solutions with zero servers, zero subscriptions, and zero tracking. {liveCount === PDF_TOOLS.length ? `All ${liveCount} browser-based PDF tools are live now.` : `${liveCount} core PDF tools are live now, with ${PDF_TOOLS.length - liveCount} more planned.`}
+          Merge, split, compress, convert, edit, sign, OCR, and redact PDFs without accounts, subscriptions, or server uploads. Every tool runs locally on your device.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a
-            href="/merge-pdf/"
-            class="inline-flex h-10 items-center justify-center rounded-md bg-navy-950 px-4.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
+            href="#tools"
+            class="inline-flex h-10.5 items-center justify-center rounded-md bg-navy-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
           >
-            Open Merge PDF
+            Explore All {liveCount} Tools
           </a>
           <a
-            href="#tools"
-            class="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4.5 text-sm font-semibold text-navy-950 transition-colors hover:border-navy-800 hover:bg-slate-50"
+            href="/merge-pdf/"
+            class="inline-flex h-10.5 items-center justify-center rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold text-navy-950 transition-colors hover:border-navy-800 hover:bg-slate-50"
           >
-            Browse all tools
+            Merge PDF
           </a>
         </div>
 
-        <!-- Compact Fact Strip -->
-        <dl class="mt-7 grid w-full grid-cols-3 gap-3 border-t border-slate-200 pt-5 sm:gap-4 lg:max-w-xl">
-          <div class="flex flex-col justify-between">
+        <dl class="mt-7 grid w-full grid-cols-3 gap-3 border-t border-slate-200 pt-5 sm:gap-4 lg:max-w-lg">
+          <div>
             <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
-              Live Tools
+              PDF Tools
             </dt>
             <dd class="mt-1 text-lg font-bold text-navy-950 tabular-nums">
               {liveCount}
             </dd>
           </div>
-          <div class="flex flex-col justify-between">
+          <div>
             <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
               Categories
             </dt>
@@ -57,9 +51,9 @@ const liveCount = getAvailableTools().length;
               {TOOL_CATEGORIES.length}
             </dd>
           </div>
-          <div class="flex flex-col justify-between">
+          <div>
             <dt class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
-              Uploads
+              File Uploads
             </dt>
             <dd class="mt-1 text-lg font-bold text-accent-700 tabular-nums">
               0
@@ -68,7 +62,7 @@ const liveCount = getAvailableTools().length;
         </dl>
       </div>
 
-      <!-- Right Column: Interactive Local Dropzone Preview -->
+      <!-- Right Column: Instant PDF Tool Router -->
       <div class="lg:col-span-5">
         <DropzonePreview client:load />
       </div>

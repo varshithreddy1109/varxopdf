@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PenTool, RotateCcw, Trash2 } from 'lucide-react';
+import { consumeHandoffFile } from '@/lib/pdf/handoff';
 import { signPdfBytes } from '@/lib/edit';
 import {
   bytesToPdfBlob,
@@ -57,6 +58,16 @@ export function SignPdfWorkspace() {
   const drawingRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const urlsRef = useRef<string[]>([]);
+  const handoffCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (handoffCheckedRef.current) return;
+    handoffCheckedRef.current = true;
+    void consumeHandoffFile().then((file) => {
+      if (file) void handleFile([file]);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const cleanup = () => {
     abortRef.current?.abort();

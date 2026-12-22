@@ -42,12 +42,41 @@ const schemas = [
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <meta name="robots" content={robotsDirective} />
-<meta name="theme-color" content={SITE_CONFIG.themeColor} />
+<meta name="theme-color" content="#ffffff" />
 <meta name="author" content={SITE_CONFIG.parentCompany} />
 <meta name="generator" content={Astro.generator} />
 
+<!-- Zero-flash Light / Dark / System theme initializer -->
+<script is:inline>
+  (function () {
+    try {
+      var pref = localStorage.getItem('varxo_pdf_theme_v1');
+      if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+        pref = 'system';
+      }
+      var isDark =
+        pref === 'dark' ||
+        (pref === 'system' &&
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.classList.toggle('dark', isDark);
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      root.setAttribute('data-theme-preference', pref);
+      root.style.colorScheme = isDark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+    } catch (e) {}
+  })();
+</script>
+
 <link rel="canonical" href={canonicalUrl} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
 <!-- Search Console & Webmaster Verification (rendered only when env vars are set) -->

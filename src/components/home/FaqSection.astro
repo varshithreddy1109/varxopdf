@@ -1,5 +1,6 @@
 ---
 import { HOME_FAQ } from '@/data/faq';
+import { FaqAccordion } from './FaqAccordion';
 ---
 
 <section
@@ -16,33 +17,12 @@ import { HOME_FAQ } from '@/data/faq';
         Frequently asked questions
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        Straight answers about Phase 1 scope, browser-only privacy architecture, and future PDF tool availability.
+        Answers about local browser privacy, offline support, and how Varxo PDF works
       </p>
     </div>
 
     <div class="lg:col-span-8">
-      <div class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
-        {HOME_FAQ.map((item, index) => (
-          <details class="group px-5 py-4" open={index === 0}>
-            <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-navy-950">
-              <span>{item.question}</span>
-              <svg
-                class="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-45"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                aria-hidden="true"
-              >
-                <path d="M8 3.25v9.5M3.25 8h9.5" stroke-linecap="round" />
-              </svg>
-            </summary>
-            <p class="mt-2.5 pr-6 text-sm leading-relaxed text-slate-600">
-              {item.answer}
-            </p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion client:visible items={HOME_FAQ} />
     </div>
   </div>
 </section>
