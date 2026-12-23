@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/lib/seo/config';
 import type { FaqItem } from '@/types';
 
 export const HOME_FAQ: FaqItem[] = [
@@ -43,7 +44,6 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     question: 'Who builds Varxo PDF?',
-    answer:
-      'Varxo PDF is an independent product by Varxo Solutions (https://varxosolution.netlify.app), built around practical, privacy-respecting web utilities.',
+    answer: `Varxo PDF is an independent product by ${SITE_CONFIG.parentCompany} (${SITE_CONFIG.parentCompanyUrl}), built around practical, privacy-respecting web utilities. For questions or feedback, email ${SITE_CONFIG.contactEmail}.`,
   },
 ];

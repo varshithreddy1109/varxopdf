@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const effectiveDate = 'December 23, 2026';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'Terms & Conditions', href: '/terms/' },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Terms & Conditions — ${SITE_CONFIG.name}`,
+    url: buildCanonicalUrl('/terms/'),
+    description: `Terms and conditions governing use of ${SITE_CONFIG.name}, provided by ${SITE_CONFIG.parentCompany}.`,
+  },
+];
+
+const sections = [
+  {
+    id: 'usage',
+    title: '1. Website Usage',
+    body: [
+      `${SITE_CONFIG.name} (${SITE_CONFIG.canonicalOrigin}) is provided by ${SITE_CONFIG.parentCompany} (${SITE_CONFIG.parentCompanyUrl}) as a free, browser-based collection of PDF utilities. By accessing or using this website, you agree to these Terms and Conditions.`,
+      'You may use the tools for personal, educational, or commercial document tasks without creating an account, provided your usage complies with applicable laws and these terms.',
+    ],
+  },
+  {
+    id: 'acceptable-use',
+    title: '2. Acceptable Use',
+    body: [
+      'You agree not to misuse the website, attempt to disrupt static hosting infrastructure, reverse-engineer malicious payloads, or use any tool to process unlawful content or violate another person’s copyright, privacy, or access controls.',
+      `${SITE_CONFIG.name} does not bypass PDF password protection, encryption, or digital rights management (DRM). Only decrypt or edit documents you own or are authorized to modify.`,
+    ],
+  },
+  {
+    id: 'responsibilities',
+    title: '3. User Responsibilities',
+    body: [
+      'Because processing runs locally inside your browser tab, you remain solely responsible for keeping backups of your original files and carefully reviewing generated outputs before distributing, submitting, or relying on them.',
+      'For high-sensitivity actions such as permanent redaction, encryption, flattening, or form submission, always verify the exported document in an independent PDF viewer before sharing it.',
+    ],
+  },
+  {
+    id: 'intellectual-property',
+    title: '4. Intellectual Property',
+    body: [
+      `You retain full ownership and rights to every document, image, signature, and file you process locally with ${SITE_CONFIG.name}. ${SITE_CONFIG.parentCompany} does not receive or claim rights over your files.`,
+      `The ${SITE_CONFIG.name} name, logo assets, visual design, original code, and website copy remain the proprietary property of ${SITE_CONFIG.parentCompany}. All rights are reserved. Viewing the publicly accessible source repository does not grant permission to copy, modify, redistribute, sublicense, or commercially exploit the software without prior written authorization from ${SITE_CONFIG.parentCompany}. Third-party open-source libraries used in the browser retain their respective licenses (such as MIT, Apache-2.0, ISC, and BSD-2-Clause).`,
+    ],
+  },
+  {
+    id: 'availability',
+    title: '5. Tool Availability & Technical Limitations',
+    body: [
+      'Tools execute directly inside your browser and depend on your device’s available memory, CPU, and browser capabilities. Very large PDFs, corrupted files, dynamic Adobe XFA forms, complex Office layouts, or low-resolution scans may fail to process or lose formatting.',
+      'We may modify, update, pause, or remove any tool or website feature at any time without prior notice.',
+    ],
+  },
+  {
+    id: 'disclaimer',
+    title: '6. Disclaimer of Warranties',
+    body: [
+      `${SITE_CONFIG.name} is provided on an “as is” and “as available” basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, accuracy, or uninterrupted availability.`,
+      'We do not warrant that OCR text extraction, format conversions, PDF repairs, validation diagnostics, or metadata stripping will be error-free or satisfy formal archival or regulatory standards (such as PDF/A or PDF/UA).',
+    ],
+  },
+  {
+    id: 'liability',
+    title: '7. Limitation of Liability',
+    body: [
+      `To the fullest extent permitted by applicable law, ${SITE_CONFIG.parentCompany} shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, revenue, or documents arising from your use of, or inability to use, ${SITE_CONFIG.name}.`,
+    ],
+  },
+  {
+    id: 'changes',
+    title: '8. Changes to These Terms',
+    body: [
+      'We may revise these Terms and Conditions periodically to reflect updates to the product or applicable legal requirements. Updates take effect when published on this page with an updated effective date.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Terms & Conditions"
+  description="Read the Terms and Conditions for using Varxo PDF, a free browser-based PDF toolkit operated by Varxo Solutions."
+  canonicalPath="/terms/"
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <Breadcrumbs items={breadcrumbs} className="mb-6" />
+
+    <header class="border-b border-slate-200 pb-6">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent-700 uppercase">
+        Legal
+      </p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        Terms &amp; Conditions
+      </h1>
+      <p class="mt-2 text-xs text-slate-500">
+        Effective date: {effectiveDate} · Applies to {SITE_CONFIG.canonicalOrigin}
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-7">
+      {sections.map((section) => (
+        <section aria-labelledby={`term-${section.id}`}>
+          <h2 id={`term-${section.id}`} class="text-base font-bold text-navy-950">
+            {section.title}
+          </h2>
+          <div class="mt-2 space-y-2.5 text-sm leading-relaxed text-slate-600">
+            {section.body.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section aria-labelledby="term-contact" class="border-t border-slate-200 pt-6">
+        <h2 id="term-contact" class="text-base font-bold text-navy-950">
+          9. Contact Information
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          If you have questions about these Terms and Conditions, email{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}?subject=Varxo%20PDF%20Terms%20Inquiry`}
+            class="font-semibold text-accent-700 underline-offset-2 hover:underline"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>{' '}
+          or visit the{' '}
+          <a href="/contact/" class="font-semibold text-accent-700 underline-offset-2 hover:underline">
+            Contact page
+          </a>
+          . See also our{' '}
+          <a href="/privacy/" class="font-semibold text-accent-700 underline-offset-2 hover:underline">
+            Privacy Policy
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

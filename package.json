@@ -3,6 +3,9 @@
   "type": "module",
   "version": "2.0.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Varxo Solutions <contact@varxo.in>",
+  "homepage": "https://varxopdf.varxo.in",
   "description": "Varxo PDF — Free, privacy-first, browser-based PDF toolkit and conversion suite by Varxo Solutions.",
   "scripts": {
     "dev": "astro dev",

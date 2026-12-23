@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const email = SITE_CONFIG.contactEmail;
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: `Contact ${SITE_CONFIG.name}`,
+    url: buildCanonicalUrl('/contact/'),
+    description: `Contact ${SITE_CONFIG.parentCompany} regarding ${SITE_CONFIG.name} via ${email} for support, bug reports, feedback, feature requests, or security reports.`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.parentCompany,
+      url: SITE_CONFIG.parentCompanyUrl,
+      email,
+    },
+  },
+];
+
+const directChannels = [
+  {
+    label: 'Bug Report',
+    detail: 'Report an unexpected error or broken output from a tool.',
+    href: `mailto:${email}?subject=Varxo%20PDF%20-%20Bug%20Report`,
+  },
+  {
+    label: 'Support Request',
+    detail: 'Get help using any Varxo PDF workflow or browser setting.',
+    href: `mailto:${email}?subject=Varxo%20PDF%20-%20Support%20Request`,
+  },
+  {
+    label: 'Feedback',
+    detail: 'Share usability suggestions or general thoughts about Varxo PDF.',
+    href: `mailto:${email}?subject=Varxo%20PDF%20-%20Feedback`,
+  },
+  {
+    label: 'Feature Request',
+    detail: 'Suggest new PDF capabilities or workflow improvements.',
+    href: `mailto:${email}?subject=Varxo%20PDF%20-%20Feature%20Request`,
+  },
+];
+---
+
+<BaseLayout
+  title="Contact & Support"
+  description="Contact Varxo Solutions about Varxo PDF via contact@varxo.in for support, feedback, bug reports, feature requests, or security reports."
+  canonicalPath="/contact/"
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <Breadcrumbs items={breadcrumbs} className="mb-6" />
+
+    <header class="border-b border-slate-200 pb-6">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent-700 uppercase">
+        Support &amp; Feedback
+      </p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        Contact {SITE_CONFIG.name}
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Questions, bug reports, feature suggestions, licensing inquiries, or security reports go directly to {SITE_CONFIG.parentCompany}. Because this site has no backend form server or database, every contact option opens your email application directly.
+      </p>
+    </header>
+
+    <section aria-labelledby="email-contact-heading" class="mt-8 grid gap-4 md:grid-cols-2">
+      <article class="rounded-lg border border-slate-200 bg-white p-6">
+        <p class="font-mono text-[11px] font-semibold tracking-wider text-accent-700 uppercase">
+          Business &amp; Support Email
+        </p>
+        <h2 id="email-contact-heading" class="mt-1.5 text-base font-bold text-navy-950">
+          Email {SITE_CONFIG.parentCompany}
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Best for general inquiries, commercial licensing, partnerships, accessibility reports, or product support.
+        </p>
+        <p class="mt-4 font-mono text-sm font-semibold text-navy-950">
+          <a
+            href={`mailto:${email}?subject=Varxo%20PDF%20-%20Support%20Request`}
+            class="underline decoration-accent-500/60 underline-offset-3 transition-colors hover:text-accent-700"
+          >
+            {email}
+          </a>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            href={`mailto:${email}?subject=Varxo%20PDF%20-%20Support%20Request`}
+            class="inline-flex h-9 items-center rounded-md bg-navy-950 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
+          >
+            Open email client
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={email}
+            class="inline-flex h-9 items-center rounded-md border border-slate-300 bg-white px-3.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-slate-50"
+          >
+            Copy address
+          </button>
+        </div>
+        <p id="copy-email-status" role="status" aria-live="polite" class="mt-2 min-h-4 text-xs text-emerald-700"></p>
+      </article>
+
+      <article class="rounded-lg border border-slate-200 bg-white p-6">
+        <p class="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+          Security Reporting
+        </p>
+        <h2 class="mt-1.5 text-base font-bold text-navy-950">
+          Report a Security Issue
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Please report potential vulnerabilities separately from general feedback using the dedicated security email link below. Include steps to reproduce and affected route names.
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Please do not attach sensitive documents, passwords, or confidential personal information unnecessarily.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${email}?subject=Varxo%20PDF%20-%20Security%20Report`}
+            class="inline-flex h-9 items-center rounded-md border border-slate-300 bg-slate-50 px-3.5 text-xs font-semibold text-navy-950 transition-colors hover:border-accent-400 hover:bg-white hover:text-accent-700"
+          >
+            Email Security Report
+          </a>
+          <a
+            href={SITE_CONFIG.parentCompanyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-slate-600 underline-offset-2 hover:text-navy-950 hover:underline"
+          >
+            {SITE_CONFIG.parentCompany} ↗
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="direct-topics-heading" class="mt-8">
+      <h2 id="direct-topics-heading" class="text-sm font-bold text-navy-950">
+        Direct Email Topics
+      </h2>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        {directChannels.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-accent-400 hover:bg-accent-50/30"
+          >
+            <p class="text-sm font-semibold text-navy-950">{item.label} →</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="helpful-info-heading" class="mt-8 rounded-lg border border-slate-200 bg-slate-50 p-5">
+      <h2 id="helpful-info-heading" class="text-sm font-semibold text-navy-950">
+        When reporting a tool issue
+      </h2>
+      <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+        Please avoid emailing confidential or sensitive PDF documents unless strictly necessary. Sharing the tool name (for example, OCR PDF or Merge PDF), your browser and device type, approximate file size, and any on-screen error message helps diagnose browser-side issues faster.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('copy-email-btn');
+  const status = document.getElementById('copy-email-status');
+  btn?.addEventListener('click', async () => {
+    const email = btn.getAttribute('data-email') ?? '';
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (status) status.textContent = `Copied ${email} to clipboard.`;
+    } catch {
+      if (status) status.textContent = `Copy manually: ${email}`;
+    }
+    window.setTimeout(() => {
+      if (status) status.textContent = '';
+    }, 3000);
+  });
+</script>

@@ -1,0 +1,58 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Varxo Solutions. All rights reserved.
+
+Product:  Varxo PDF
+Website:  https://varxopdf.varxo.in
+Company:  https://www.varxo.in
+Contact:  contact@varxo.in
+
+1. Ownership and Reservation of Rights
+This software, including its source code, compiled outputs, architecture, user
+interface designs, branding, logo assets, graphics, text, and documentation
+(collectively, the "Software"), is the proprietary property of Varxo Solutions
+and its lawful rights holders. All rights, title, and interest not expressly
+granted in writing remain exclusively reserved by Varxo Solutions.
+
+2. No License Granted
+This is proprietary software—not open-source software and not an OSI-approved
+license. No permission or license (express, implied, or by estoppel) is granted
+to any person or entity to:
+
+  - copy, reproduce, or mirror the Software;
+  - redistribute, publish, display, or transmit the Software;
+  - modify, adapt, translate, or create derivative works from the Software;
+  - sublicense, sell, rent, lease, or commercially exploit the Software; or
+  - incorporate the Software, in whole or in part, into another product,
+    service, or internal platform,
+
+without the prior written authorization of Varxo Solutions.
+
+3. Public Repository Viewing
+Making the repository publicly viewable for transparency or reference purposes
+does not grant any right or license to reuse, copy, fork for redistribution,
+deploy, or commercially exploit any portion of its contents.
+
+4. Third-Party Open-Source Components
+Certain third-party libraries referenced by this project remain the property of
+their respective copyright holders and are governed solely by their own open-
+source licenses (such as MIT, Apache-2.0, ISC, and BSD-2-Clause). Nothing in
+this license restricts rights granted by those third-party licenses to their
+respective upstream components.
+
+5. Licensing and Commercial Inquiries
+Any permission beyond viewing this repository—including commercial licensing,
+enterprise deployment, custom development, distribution arrangements, or source
+code access—requires a separate written agreement signed by Varxo Solutions.
+
+To discuss licensing or business inquiries, contact:
+  Email:   contact@varxo.in
+  Website: https://www.varxo.in
+
+6. Disclaimer
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+AND NON-INFRINGEMENT. IN NO EVENT SHALL VARXO SOLUTIONS BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE
+SOFTWARE OR ITS USE.

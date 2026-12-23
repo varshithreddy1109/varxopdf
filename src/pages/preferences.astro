@@ -1,21 +1,36 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { PreferencesWorkspace } from '@/components/experience/PreferencesWorkspace';
+import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'Favorites & Settings', href: '/preferences/' },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Favorites, History & Settings — ${SITE_CONFIG.name}`,
+    url: buildCanonicalUrl('/preferences/'),
+    description:
+      'Manage appearance theme, favorite PDF tools, recently used shortcuts, optional local processing activity, and keyboard shortcuts.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Favorites, History & Settings — Varxo PDF"
-  description="Manage favorite PDF tools, recently used shortcuts, optional local processing activity, privacy settings, and keyboard shortcuts. Everything stays in your browser."
+  title="Favorites, History & Settings"
+  description="Manage theme, favorite PDF tools, recent shortcuts, optional local activity, and keyboard shortcuts. Everything stays in your browser."
   canonicalPath="/preferences/"
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
 >
   <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-500">
-      <ol class="flex items-center gap-1.5">
-        <li><a href="/" class="hover:text-navy-950">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="font-medium text-navy-950">Favorites &amp; Settings</li>
-      </ol>
-    </nav>
+    <Breadcrumbs items={breadcrumbs} className="mb-4" />
 
     <header class="mb-8 max-w-2xl">
       <p class="text-xs font-semibold tracking-wider text-accent-700 uppercase">

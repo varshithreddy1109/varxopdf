@@ -1,8 +1,10 @@
 {
+  "id": "https://varxopdf.varxo.in/",
   "name": "Varxo PDF",
   "short_name": "Varxo PDF",
   "description": "Free, privacy-first, browser-based PDF tools by Varxo Solutions.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0b1526",
   "theme_color": "#0b1526",

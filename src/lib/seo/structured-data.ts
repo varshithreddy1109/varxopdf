@@ -1,5 +1,5 @@
 import type { BreadcrumbItem, FaqItem } from '@/types';
-import { buildCanonicalUrl, SITE_CONFIG } from './config';
+import { buildAbsoluteAssetUrl, buildCanonicalUrl, SITE_CONFIG } from './config';
 
 export function buildOrganizationSchema(): Record<string, unknown> {
   return {
@@ -8,6 +8,14 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     '@id': `${SITE_CONFIG.parentCompanyUrl}/#organization`,
     name: SITE_CONFIG.parentCompany,
     url: SITE_CONFIG.parentCompanyUrl,
+    email: SITE_CONFIG.contactEmail,
+    logo: buildAbsoluteAssetUrl('/brand/varxo-mark-dark.png'),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: SITE_CONFIG.contactEmail,
+      url: buildCanonicalUrl('/contact/'),
+    },
   };
 }
 
@@ -38,7 +46,7 @@ export function buildWebApplicationSchema(): Record<string, unknown> {
     operatingSystem: 'Any (Modern Web Browser)',
     browserRequirements: 'Requires a modern browser with JavaScript enabled.',
     description:
-      'Free, privacy-first, browser-based PDF toolkit foundation by Varxo Solutions. Designed to run PDF workflows locally inside the browser without server uploads or mandatory accounts.',
+      'Free, privacy-first, browser-based PDF toolkit by Varxo Solutions with 40 local tools. Process PDFs directly in your browser without server uploads or mandatory accounts.',
     offers: {
       '@type': 'Offer',
       price: '0',

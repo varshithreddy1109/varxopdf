@@ -1,21 +1,44 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { BatchProcessorWorkspace } from '@/components/experience/BatchProcessorWorkspace';
+import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'Batch Processor', href: '/batch-pdf/' },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Batch PDF Processor — ${SITE_CONFIG.name}`,
+    url: buildCanonicalUrl('/batch-pdf/'),
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Modern Web Browser)',
+    description:
+      'Batch rotate, compress, flatten forms, clean metadata, or extract text across multiple PDFs locally in your browser with ZIP export.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    creator: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.parentCompany,
+      url: SITE_CONFIG.parentCompanyUrl,
+    },
+  },
+];
 ---
 
 <BaseLayout
-  title="Batch PDF Processor — Process Multiple PDFs Locally | Varxo PDF"
-  description="Safely batch rotate, compress, flatten forms, strip metadata, or extract text across multiple PDF files locally inside your browser with ZIP export and retry support."
+  title="Batch PDF Processor — Process Multiple PDFs Locally"
+  description="Batch rotate, compress, flatten forms, strip metadata, or extract text from multiple PDFs locally in your browser with ZIP export and retry."
   canonicalPath="/batch-pdf/"
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
 >
   <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-500">
-      <ol class="flex items-center gap-1.5">
-        <li><a href="/" class="hover:text-navy-950">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="font-medium text-navy-950">Batch Processor</li>
-      </ol>
-    </nav>
+    <Breadcrumbs items={breadcrumbs} className="mb-4" />
 
     <header class="mb-6 max-w-3xl">
       <div class="flex flex-wrap items-center gap-2">

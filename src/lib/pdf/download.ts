@@ -8,8 +8,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  // Delay revocation slightly so Safari/Firefox finish triggering download cleanly
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  // Delay revocation generously so Safari/Firefox/mobile download managers finish cleanly on large files
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 export function revokeObjectUrls(urls: Array<string | null | undefined>): void {

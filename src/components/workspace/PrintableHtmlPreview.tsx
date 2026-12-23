@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Info, Printer } from 'lucide-react';
+import { printSanitizedHtml } from '@/lib/convert/printHtml';
 import {
   buildPrintableHtmlDocument,
   type HtmlMargin,
@@ -41,34 +42,8 @@ export function PrintableHtmlPreview({
   );
 
   const handlePrint = () => {
-    const iframe = iframeRef.current;
-    if (iframe?.contentWindow) {
-      try {
-        iframe.contentWindow.focus();
-        iframe.contentWindow.print();
-        setStatusMessage('Print dialog opened. Choose “Save as PDF” to export a crisp vector PDF.');
-        return;
-      } catch {
-        // Fallback below
-      }
-    }
-    const blobUrl = URL.createObjectURL(new Blob([printableDoc], { type: 'text/html' }));
-    const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
-    if (win) {
-      win.focus();
-      window.setTimeout(() => {
-        try {
-          win.print();
-        } catch {
-          // User can trigger print manually
-        }
-        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-      }, 300);
-      setStatusMessage('Print preview opened. Choose “Save as PDF” as your destination.');
-    } else {
-      URL.revokeObjectURL(blobUrl);
-      setStatusMessage('Popup blocked. Use Ctrl+P inside the preview area or allow popups.');
-    }
+    const result = printSanitizedHtml(iframeRef.current, printableDoc);
+    setStatusMessage(result.message);
   };
 
   return (

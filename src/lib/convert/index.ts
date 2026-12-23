@@ -5,3 +5,4 @@ export * from './svgSanitize';
 export * from './pptxParser';
 export * from './pdfExtract';
 export * from './officeBuilders';
+export * from './printHtml';

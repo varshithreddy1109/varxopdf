@@ -6,14 +6,14 @@ import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
   { name: 'Home', href: '/' },
-  { name: 'Privacy Architecture', href: '/privacy/' },
+  { name: 'Privacy Policy', href: '/privacy/' },
 ];
 
 const commitments = [
   {
     title: 'Zero file uploads',
     detail:
-      'There is no backend server, storage bucket, or upload API in Varxo PDF. Files selected inside the local dropzone preview stay inside your browser tab.',
+      'There is no backend server, storage bucket, or upload API in Varxo PDF. Files selected inside the Quick Start dropzone or any tool stay inside your browser tab.',
   },
   {
     title: 'Zero analytics or ad trackers',
@@ -34,7 +34,7 @@ const commitments = [
 ---
 
 <BaseLayout
-  title="Privacy Architecture"
+  title="Privacy Policy"
   description="Learn how Varxo PDF protects your documents with a static, zero-upload, browser-based architecture and zero tracking scripts."
   canonicalPath="/privacy/"
   breadcrumbs={breadcrumbs}
@@ -47,10 +47,10 @@ const commitments = [
         Privacy &amp; Security
       </p>
       <h1 class="mt-2 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
-        Privacy Architecture
+        Privacy Policy
       </h1>
       <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-        Your files stay on your device. Varxo PDF is engineered from day one as a static, client-side web application with no server-side PDF processing, no database, and no user tracking.
+        Your files stay on your device. Varxo PDF is built as a static, client-side web application with no server-side PDF processing, no database, and no user tracking.
       </p>
     </header>
 
@@ -96,11 +96,25 @@ const commitments = [
         >
           {SITE_CONFIG.parentCompany}
         </a>{' '}
-        and prepared for static hosting on Netlify at{' '}
+        and hosted as a static site on Netlify at{' '}
         <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy-900">
           {SITE_CONFIG.canonicalOrigin}
         </code>
-        . Standard static web servers log basic HTTP page requests (such as IP address and requested HTML/CSS path) strictly to deliver assets—never your PDF files, which are never uploaded.
+        . Standard static web servers log basic HTTP page requests (such as IP address and requested HTML/CSS path) strictly to deliver site assets—never your PDF files, which are not uploaded and therefore do not need to be stored or deleted on any server.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        For privacy questions, email{' '}
+        <a
+          href={`mailto:${SITE_CONFIG.contactEmail}?subject=Varxo%20PDF%20Privacy%20Inquiry`}
+          class="font-semibold text-accent-700 underline-offset-2 hover:underline"
+        >
+          {SITE_CONFIG.contactEmail}
+        </a>
+        . You can also review our{' '}
+        <a href="/terms/" class="font-semibold text-accent-700 underline-offset-2 hover:underline">
+          Terms &amp; Conditions
+        </a>
+        .
       </p>
       <div class="mt-6">
         <a

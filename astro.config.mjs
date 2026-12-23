@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const PRODUCTION_SITE_URL = 'https://varxopdf.netlify.app';
+const PRODUCTION_SITE_URL = 'https://varxopdf.varxo.in';
 const isPreviewBuild =
   process.env.SITE_ENV === 'preview' ||
   (Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production');

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { FileCode2, Info, Printer, RotateCcw, Upload } from 'lucide-react';
+import { printSanitizedHtml } from '@/lib/convert/printHtml';
 import {
   buildPrintableHtmlDocument,
   SAMPLE_HTML_TEMPLATE,
@@ -69,39 +70,13 @@ export function HtmlToPdfWorkspace() {
       return;
     }
 
-    const iframe = previewFrameRef.current;
-    if (iframe?.contentWindow) {
-      try {
-        iframe.contentWindow.focus();
-        iframe.contentWindow.print();
-        setStatusMessage(
-          'Print dialog opened. Choose “Save as PDF” as the destination to save a crisp vector PDF.',
-        );
-        return;
-      } catch {
-        // Fallback below if sandbox blocks print in a specific browser
-      }
+    const result = printSanitizedHtml(previewFrameRef.current, printableHtml);
+    if (result.mode === 'blocked') {
+      setError(result.message);
+      setStatusMessage(null);
+    } else {
+      setStatusMessage(result.message);
     }
-
-    const blobUrl = URL.createObjectURL(new Blob([printableHtml], { type: 'text/html' }));
-    const printWindow = window.open(blobUrl, '_blank', 'noopener,noreferrer');
-    if (!printWindow) {
-      URL.revokeObjectURL(blobUrl);
-      setError('Popup blocked. Allow popups or print directly from the preview frame.');
-      return;
-    }
-    printWindow.focus();
-    window.setTimeout(() => {
-      try {
-        printWindow.print();
-      } catch {
-        // User can print manually from opened tab
-      }
-      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-    }, 300);
-    setStatusMessage(
-      'Print preview opened. Select “Save as PDF” as your printer destination.',
-    );
   };
 
   const handleReset = () => {

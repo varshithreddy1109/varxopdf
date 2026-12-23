@@ -55,11 +55,11 @@ export interface PdfTool {
   description: string;
   category: ToolCategoryId;
   icon: ToolIconName;
-  /** Target canonical route path for Phase 2+ when implemented */
+  /** Canonical route path for the tool page */
   plannedRoute: string;
   keywords: string[];
   status: ToolStatus;
-  /** Phase label displayed honestly in UI while planned */
+  /** Release milestone metadata (internal) */
   targetPhase: string;
   popular?: boolean;
   inputFormat: string;

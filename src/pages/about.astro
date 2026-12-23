@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { getAvailableTools } from '@/data/tools';
+import { TOOL_CATEGORIES } from '@/data/categories';
+import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo';
+import type { BreadcrumbItem } from '@/types';
+
+const liveCount = getAvailableTools().length;
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${SITE_CONFIG.name}`,
+    url: buildCanonicalUrl('/about/'),
+    description:
+      'Learn about Varxo PDF, our local browser-based PDF processing architecture, and Varxo Solutions.',
+    isPartOf: { '@id': `${SITE_CONFIG.canonicalOrigin}/#website` },
+    about: { '@id': `${SITE_CONFIG.parentCompanyUrl}/#organization` },
+  },
+];
+
+const pillars = [
+  {
+    title: 'Local browser processing',
+    detail:
+      'Documents are read, modified, converted, OCR-scanned, and exported inside your browser tab using JavaScript, PDF.js, pdf-lib, WebAssembly, and Web Workers.',
+  },
+  {
+    title: 'Zero accounts or subscriptions',
+    detail:
+      'Open any tool immediately without signing up, entering an email address, or hitting artificial daily task limits or watermarks.',
+  },
+  {
+    title: 'Honest technical limits',
+    detail:
+      'Browser engines have real constraints—especially for large files, dynamic XFA forms, and complex Office layouts. We disclose those limits clearly rather than exaggerating results.',
+  },
+  {
+    title: 'Independent & privacy-focused',
+    detail:
+      'No ads, no analytics trackers, no tracking cookies, and no third-party document upload APIs. Preferences and Favorites remain strictly in your browser storage.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Varxo PDF"
+  description="Learn how Varxo PDF delivers 40 free, browser-based PDF tools built by Varxo Solutions with local processing and no file uploads."
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <Breadcrumbs items={breadcrumbs} className="mb-6" />
+
+    <header class="border-b border-slate-200 pb-6">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent-700 uppercase">
+        About the Product
+      </p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        About {SITE_CONFIG.name}
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        {SITE_CONFIG.name} is a free, browser-based toolkit containing {liveCount} PDF utilities across {TOOL_CATEGORIES.length} categories—built so everyday document tasks happen directly on your device without uploading files to external servers.
+      </p>
+    </header>
+
+    <section aria-labelledby="capabilities-heading" class="mt-8">
+      <h2 id="capabilities-heading" class="text-lg font-bold text-navy-950">
+        What you can do with {SITE_CONFIG.name}
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        From quick organization tasks like merging, splitting, rotating, cropping, and rearranging pages to deeper workflows including lossless compression, AES-256 encryption, decryption, digital signatures, interactive form filling, OCR text recognition, permanent raster redaction, metadata inspection, structural validation, and document conversion, every tool runs directly inside your modern web browser.
+      </p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {pillars.map((item) => (
+          <article class="rounded-lg border border-slate-200 bg-white p-5">
+            <h3 class="text-sm font-semibold text-navy-950">{item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="company-heading" class="mt-10 border-t border-slate-200 pt-8">
+      <h2 id="company-heading" class="text-lg font-bold text-navy-950">
+        Built by {SITE_CONFIG.parentCompany}
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        {SITE_CONFIG.name} is created and maintained by{' '}
+        <a
+          href={SITE_CONFIG.parentCompanyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-accent-700 underline-offset-2 hover:underline"
+        >
+          {SITE_CONFIG.parentCompany}
+        </a>
+        , focused on practical, lightweight web software that respects user privacy. Because documents are processed locally rather than stored on company servers, {SITE_CONFIG.name} avoids the security and privacy risks associated with uploading sensitive PDFs to third-party services.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="/#tools"
+          class="inline-flex h-10 items-center rounded-md bg-navy-950 px-4.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
+        >
+          Explore all {liveCount} tools
+        </a>
+        <a
+          href="/contact/"
+          class="inline-flex h-10 items-center rounded-md border border-slate-300 bg-white px-4.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50"
+        >
+          Contact us
+        </a>
+        <a
+          href="/privacy/"
+          class="inline-flex h-10 items-center rounded-md border border-slate-300 bg-white px-4.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

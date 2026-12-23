@@ -1,16 +1,17 @@
 /**
  * Single source of truth for Varxo PDF SEO & brand metadata.
- * Production canonical origin is locked to https://varxopdf.netlify.app.
+ * Production canonical origin is locked to https://varxopdf.varxo.in.
  */
 export const SITE_CONFIG = {
   name: 'Varxo PDF',
   tagline: 'Private, browser-based PDF toolkit',
   parentCompany: 'Varxo Solutions',
-  parentCompanyUrl: 'https://varxosolution.netlify.app',
-  canonicalOrigin: 'https://varxopdf.netlify.app',
+  parentCompanyUrl: 'https://www.varxo.in',
+  canonicalOrigin: 'https://varxopdf.varxo.in',
+  contactEmail: 'contact@varxo.in',
   locale: 'en_US',
   defaultDescription:
-    'Free, browser-based PDF toolkit by Varxo Solutions with 40 local tools. Merge, split, compress, convert, edit, sign, OCR, and redact PDFs with no uploads or accounts.',
+    'Free, browser-based PDF toolkit with 40 local tools. Merge, split, compress, convert, edit, sign, OCR, and redact PDFs with no uploads or accounts.',
   defaultOgImagePath: '/images/og-varxo-pdf.png',
   defaultOgImageAlt: 'Varxo PDF — Free, browser-based PDF toolkit by Varxo Solutions',
   themeColor: '#0B1526',
@@ -31,7 +32,7 @@ export function isPreviewEnvironment(): boolean {
 }
 
 /**
- * Builds an absolute canonical URL locked to https://varxopdf.netlify.app.
+ * Builds an absolute canonical URL locked to https://varxopdf.varxo.in.
  * Prevents localhost or preview URLs from leaking into canonical metadata.
  */
 export function buildCanonicalUrl(path: string = '/'): string {
